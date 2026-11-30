@@ -4,19 +4,19 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "dcf2327ef600edf4c0ba5dacf9d71369",
+    "content-hash": "d062b9b5a09db7bb37bf878872cac9b2",
     "packages": [
         {
             "name": "deefuse/wp-theme-core",
-            "version": "v2.2.2",
+            "version": "v2.2.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/achappard/wp-theme-core.git",
-                "reference": "1d91f07978174dac3b99722f20a50aa11b6bb615"
+                "reference": "a47e2a41778b87eda7c3f295d96e612111b80837"
             },
             "require": {
                 "enshrined/svg-sanitize": "^1.0",
-                "php": ">=8.5",
+                "php": ">=8.4",
                 "timber/timber": "^2.3"
             },
             "require-dev": {
@@ -39,7 +39,7 @@
                 }
             ],
             "description": "Socle réutilisable des thèmes WordPress Deefuse : noyau Timber, contrats de features et features génériques.",
-            "time": "2026-10-26T14:25:29+00:00"
+            "time": "2026-11-30T08:44:59+00:00"
         },
         {
             "name": "enshrined/svg-sanitize",
@@ -1315,7 +1315,7 @@
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {
-        "php": ">=8.5"
+        "php": ">=8.4"
     },
     "platform-dev": {},
     "plugin-api-version": "2.9.0"

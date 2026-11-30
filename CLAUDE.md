@@ -134,7 +134,7 @@ sans passer par l'API GitHub. Sa documentation complète est dans son propre REA
 
 Sur un projet livré : **toujours `composer update deefuse/wp-theme-core`**, jamais `composer update`
 nu, qui mettrait aussi à jour Timber et le reste du graphe.
-**Version PHP cible : 8.5** (`"php": ">=8.5"` dans `composer.json`, `Requires PHP: 8.5` dans `style.css`).
+**Version PHP cible : 8.4** (`"php": ">=8.4"` dans `composer.json`, `Requires PHP: 8.4` dans `style.css`).
 
 > Le namespace projet est **figé à `Theme\`**, identique dans tous les projets : il n'y a qu'un thème
 > actif par installation WordPress, donc aucune collision possible. Ne pas le renommer d'après le client.
@@ -384,7 +384,7 @@ pas traduites (cf. plus haut).
 #### `bin/wp` — WP-CLI épinglé
 
 WP-CLI est une dépendance de dev Composer (`wp-cli/i18n-command`) : version verrouillée dans
-`composer.lock`, aucune dépendance au `wp` global du poste. Le wrapper `bin/wp` lui fournit un PHP ≥ 8.5
+`composer.lock`, aucune dépendance au `wp` global du poste. Le wrapper `bin/wp` lui fournit un PHP ≥ 8.4
 (via `WP_CLI_PHP`), sans quoi le platform check généré par Composer fait échouer la commande — le `php`
 du PATH est souvent plus ancien. Il cherche dans l'ordre `$PHP_BIN`, le `php` du PATH, puis MAMP.
 Il passe `--allow-root`.

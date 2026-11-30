@@ -16,7 +16,7 @@
         }
     ],
     "require": {
-        "php": ">=8.5",
+        "php": ">=8.4",
         "deefuse/wp-theme-core": "^2.0",
         "timber/timber": "^2.3"
     },
