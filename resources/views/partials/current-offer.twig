@@ -1,16 +1,15 @@
 {#
-    Bandeau « Offre du moment », au-dessus de la barre du header : libellé fixe, titre,
-    texte (prix, échéance) et lien vers la page de l'offre, sur une ligne.
+    Bandeau « Offre du moment », au-dessus de la barre du header : titre de l'offre en
+    libellé (ex. « Offre du moment »), texte (ex. « Vacances de la Toussaint – Je me lance »)
+    et lien vers la page de l'offre, sur une ligne. Titre et texte sont obligatoires pour
+    mettre l'offre en ligne (CurrentOfferSettings).
     Données : `current_offer` (feature CurrentOffer\CurrentOfferContext), `null` hors des
     dates. Inclus par `partials/header.twig` sur la page d'accueil seulement, et masqué
     sous le point de rupture `xl` (desktop seulement, cf. CLAUDE.md du thème, « Header et méga menu »).
 #}
 <p class="current-offer">
-    <strong class="current-offer__label">{{ __('Offre du moment', 'couturier') }}</strong>
-    <span class="current-offer__text">
-        {{- current_offer.title -}}
-        {%- if current_offer.text %}<span class="current-offer__separator" aria-hidden="true"> · </span>{{ current_offer.text }}{% endif -%}
-    </span>
+    <strong class="current-offer__label">{{ current_offer.title }}</strong>
+    <span class="current-offer__text">{{ current_offer.text }}</span>
     <a class="current-offer__link" href="{{ current_offer.url|e('esc_url')|raw }}">
         {{- current_offer.link_label ?: __("Voir l'offre", 'couturier') -}}
         <span class="current-offer__arrow" aria-hidden="true"> →</span>
