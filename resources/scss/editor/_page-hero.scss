@@ -53,6 +53,13 @@
     z-index: 3;
 }
 
+// Fond blanc, lisible sur l'image (le bouton `secondary` du core est transparent).
+// Spécificité au-dessus de `.components-button.is-secondary`, sous son `:hover`,
+// qui garde son fond teinté.
+.editor-styles-wrapper .wp-block-couturier-page-hero-media__add-tag.components-button {
+    background-color: #fff;
+}
+
 // Tag sans libellé en cours d'édition : emplacement visible sur l'image.
 .wp-block-couturier-page-hero-tag .wp-block-couturier-page-hero-tag__label {
     min-width: to-rem(80);

@@ -7,7 +7,7 @@
  *
  *   div.wp-block-couturier-page-hero-media
  *     div.__frame > img.__image          ← image (`alt` de la médiathèque), point focal
- *     div.__tags > a|span.wp-block-couturier-page-hero-tag  ← 0 à 2 tags (blocs imbriqués)
+ *     div.__tags > a|span.wp-block-couturier-page-hero-tag  ← 0 à 3 tags (blocs imbriqués)
  *     div.__overlay                      ← surtitre, titre, bouton (si l'un d'eux est rempli)
  *       p.__eyebrow, p.__title
  *       div.wp-block-buttons.__buttons > div.wp-block-button.is-style-outline.has-arrow > a

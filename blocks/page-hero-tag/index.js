@@ -1,6 +1,6 @@
 /**
  * Tag du visuel du héros de page (`couturier/page-hero-tag`) : étiquette posée sur
- * l'image, deux au plus par visuel (`couturier/page-hero-media`).
+ * l'image, trois au plus par visuel (`couturier/page-hero-media`).
  *
  * - libellé : attribut écrit dans le HTML enregistré (compteur de mots) ; seul
  *   format permis : le lien (`core/link`), posé sur une sélection de mots, qui

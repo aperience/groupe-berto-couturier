@@ -11,7 +11,7 @@
  *   de la page ;
  * - le lien du bouton (`buttonLink`) est la valeur du `LinkControl` natif (bouton
  *   « Lien » de la barre d'outils, panneau « Bouton » de la barre latérale) ;
- * - 0 à 2 tags (`couturier/page-hero-tag`), blocs imbriqués libres
+ * - 0 à 3 tags (`couturier/page-hero-tag`), blocs imbriqués libres
  *   (`templateLock: false`), ajoutés par le bouton « Ajouter un tag » du canvas,
  *   posés sur l'image à la position choisie dans leurs réglages.
  *
@@ -47,7 +47,7 @@ const ROOT = 'couturier/page-hero';
 const TAG = 'couturier/page-hero-tag';
 
 /** Tags par visuel, au plus. */
-const MAX_TAGS = 2;
+const MAX_TAGS = 3;
 
 const DEFAULT_FOCAL_POINT = { x: 0.5, y: 0.5 };
 
