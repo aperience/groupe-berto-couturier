@@ -17,7 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Logique sans hook des réglages du header (écran Apparence › En-tête,
  * `HeaderSettings`) : option, valeurs par défaut, actions prêtes à afficher.
  *
- * - « Se connecter » : lien vers l'espace élève externe (adresse saisie) ;
+ * - « Se connecter » : lien vers l'espace élève externe (adresse saisie),
+ *   ouvert dans un nouvel onglet ;
  *   libellé desktop et libellé mobile (« Se connecter à son espace »).
  * - « Être rappelé » : lien vers une page publiée du site (formulaire de rappel).
  *

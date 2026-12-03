@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T15:05:45+00:00\n"
+"POT-Creation-Date: 2026-12-03T15:09:28+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: couturier\n"
@@ -943,17 +943,17 @@ msgstr ""
 msgid "Envoie tous les e-mails du site en HTML, dans un gabarit aux couleurs du thème, avec une version texte en alternative."
 msgstr ""
 
-#: src/Features/Navigation/Header.php:62
+#: src/Features/Navigation/Header.php:63
 #: src/Features/Navigation/HeaderSettings.php:238
 #: resources/views/admin/help/menu.twig:77
 msgid "Se connecter"
 msgstr ""
 
-#: src/Features/Navigation/Header.php:63
+#: src/Features/Navigation/Header.php:64
 msgid "Se connecter à son espace"
 msgstr ""
 
-#: src/Features/Navigation/Header.php:64
+#: src/Features/Navigation/Header.php:65
 #: src/Features/Navigation/HeaderSettings.php:246
 #: resources/views/admin/help/menu.twig:81
 msgid "Être rappelé"
@@ -4667,7 +4667,7 @@ msgid "Boutons « Se connecter » et « Être rappelé »"
 msgstr ""
 
 #: resources/views/admin/help/menu.twig:78
-msgid "mène à l'espace élève : saisissez son adresse complète (https://…). Le bouton a un libellé sur ordinateur (dans l'en-tête) et un autre sur mobile (en bas du menu)."
+msgid "mène à l'espace élève : saisissez son adresse complète (https://…). Le bouton a un libellé sur ordinateur (dans l'en-tête) et un autre sur mobile (en bas du menu). Il s'ouvre dans un nouvel onglet."
 msgstr ""
 
 #: resources/views/admin/help/menu.twig:82

@@ -942,7 +942,7 @@ Code PHP dans `src/Features/Navigation/`, déclaré dans `FrontServiceProvider` 
   rubrique s'atteint par les boutons de l'encart.
 - **Accès rapides** : emplacement `quick_access`, un niveau, **mobile seulement**.
 - **Actions** (écran Apparence › En-tête, option autoloadée `couturier_header`) : « Se connecter »
-  (adresse de l'espace élève externe, http(s) ; libellés desktop et mobile) et « Être rappelé » (page
+  (adresse de l'espace élève externe, http(s), ouverte dans un nouvel onglet ; libellés desktop et mobile) et « Être rappelé » (page
   publiée, cherchée par son titre ; libellé). Sans adresse ou sans page : non affichée ; libellé vide :
   valeur par défaut.
 - **Cache de page** : tout le cache est vidé (`Support\PageCache`) à l'enregistrement de l'écran

@@ -38,7 +38,7 @@
                 <div class="site-header__actions">
                     {% if actions.login %}
                         {% include 'partials/header/link.twig' with {
-                            link: { title: actions.login.label, url: actions.login.url, new_tab: false },
+                            link: { title: actions.login.label, url: actions.login.url, new_tab: true },
                             class: 'header-button header-button--login d-none d-xl-inline-flex',
                         } only %}
                     {% endif %}
