@@ -20,8 +20,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Ajoute au menu « Apparence » un écran « Pied de page » : certifications (logo de la
- * médiathèque, lien facultatif), réseaux sociaux (adresse), tous deux dans l'ordre
- * d'affichage et avec un interrupteur « Activer », et texte du copyright.
+ * médiathèque, lien facultatif), coordonnées « Nous trouver » (adresse, téléphone,
+ * e-mails, horaires d'accueil), réseaux sociaux (adresse), certifications et réseaux
+ * dans l'ordre d'affichage et avec un interrupteur « Activer », et texte du copyright.
+ *
+ * **Un onglet par section** (`&tab={slug}`, liens natifs `nav-tab-wrapper` comme la
+ * page d'aide, sans JS). Chaque onglet ne poste que sa section, nommée par le champ
+ * caché `_section` : le nettoyage repart des réglages enregistrés et ne remplace que
+ * celle-là — sinon enregistrer un onglet viderait les autres. Le retour d'`options.php`
+ * se fait sur l'onglet d'origine (`_wp_http_referer`, posé par `settings_fields()`).
  *
  * **Settings API, ouverte aux éditeurs**, comme l'écran « Offre du moment » : le
  * filtre `option_page_capability_{groupe}` abaisse l'exigence de `options.php` à
@@ -52,6 +59,9 @@ final class FooterSettings implements FeatureInterface {
 
     /** Script de l'écran, relatif à la racine du thème. */
     private const SCRIPT = 'resources/js/editor/footer-settings.js';
+
+    /** Sections de l'option, dans l'ordre des onglets. */
+    private const SECTIONS = [ 'certifications', 'contact', 'social', 'copyright' ];
 
     /** Jeton remplacé par une clé unique dans le gabarit d'une nouvelle ligne. */
     private const ROW_KEY = '__KEY__';
@@ -89,7 +99,7 @@ final class FooterSettings implements FeatureInterface {
 
     /** Courte description affichée sur la page « Fonctionnalités du thème ». */
     public function description(): string {
-        return __( 'Écran « Pied de page » : logos des certifications et leurs liens, réseaux sociaux, texte du copyright.', 'couturier' );
+        return __( 'Écran « Pied de page », en onglets : logos des certifications et leurs liens, coordonnées et horaires d\'accueil, réseaux sociaux, texte du copyright.', 'couturier' );
     }
 
     /**
@@ -222,26 +232,55 @@ final class FooterSettings implements FeatureInterface {
             .couturier-certification__alt-warning { margin: .25rem 0 0; }
             .couturier-network { display: inline-flex; align-items: center; gap: .5rem; }
             .couturier-network svg { width: 1.25rem; height: 1.25rem; color: #1d2327; }
+            .couturier-footer-tab { margin-top: 1.5rem; }
+            .couturier-hours { max-width: 36rem; }
+            .couturier-email-fields { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 0 1.5rem; }
+            .couturier-email-fields p { margin: 0; }
+            .form-table .widefat.couturier-hours th, .form-table .widefat.couturier-hours td { width: auto; padding: 8px 10px; vertical-align: middle; }
+            .couturier-hours input[type="time"] { width: 8rem; }
         ' );
     }
 
     /**
-     * Nettoie la saisie : certifications avec image, adresses web valides.
+     * Nettoie la saisie de l'onglet posté (`_section`) et la fusionne avec les
+     * réglages enregistrés. Sans `_section` reconnue, toutes les sections sont lues.
      *
-     * Une adresse invalide est retirée, signalée par une erreur qui nomme la
-     * certification ou le réseau en cause (WCAG 3.3.1).
+     * Une saisie invalide (adresse web, e-mail, horaire) est retirée, signalée par
+     * une erreur qui nomme la ligne en cause (WCAG 3.3.1).
      *
      * @param mixed $input Valeurs postées.
-     * @return array{certifications: list<array{image_id: int, url: string, enabled: bool}>, social: list<array{network: string, url: string, enabled: bool}>, copyright: string}
+     * @return array{certifications: list<array{image_id: int, url: string, enabled: bool}>, contact: array<string, mixed>, social: array<mixed>, copyright: string}
      */
     public function sanitize( mixed $input ): array {
         if ( null !== $this->sanitized ) {
             return $this->sanitized;
         }
 
-        $input = is_array( $input ) ? $input : [];
+        $input    = is_array( $input ) ? $input : [];
+        $section  = sanitize_key( (string) ( $input['_section'] ?? '' ) );
+        $sections = in_array( $section, self::SECTIONS, true ) ? [ $section ] : self::SECTIONS;
+        $settings = Footer::settings();
 
-        // Certifications : tableaux parallèles, dans l'ordre du formulaire.
+        foreach ( $sections as $name ) {
+            $settings[ $name ] = match ( $name ) {
+                'certifications' => $this->sanitize_certifications( $input ),
+                'contact'        => $this->sanitize_contact( $input ),
+                'social'         => $this->sanitize_social( $input ),
+                'copyright'      => sanitize_text_field( (string) ( $input['copyright'] ?? '' ) ),
+            };
+        }
+
+        return $this->sanitized = $settings;
+    }
+
+    /**
+     * Certifications : tableaux parallèles, dans l'ordre du formulaire ; image
+     * obligatoire, lien http(s) facultatif.
+     *
+     * @param array<string, mixed> $input Valeurs postées.
+     * @return list<array{image_id: int, url: string, enabled: bool}>
+     */
+    private function sanitize_certifications( array $input ): array {
         $posted    = is_array( $input['certifications'] ?? null ) ? $input['certifications'] : [];
         $image_ids = array_values( (array) ( $posted['image_id'] ?? [] ) );
         $urls      = array_values( (array) ( $posted['url'] ?? [] ) );
@@ -285,7 +324,87 @@ final class FooterSettings implements FeatureInterface {
             ];
         }
 
-        // Réseaux sociaux : tableaux parallèles, dans l'ordre du formulaire.
+        return $certifications;
+    }
+
+    /**
+     * Coordonnées « Nous trouver » : textes, e-mails valides, horaires d'un créneau
+     * par jour (fermeture après l'ouverture ; sinon jour enregistré fermé et signalé).
+     *
+     * @param array<string, mixed> $input Valeurs postées.
+     * @return array{street: string, city: string, access: string, phone: string, emails: list<array{label: string, email: string}>, hours: array<string, array{open: string, close: string}|null>}
+     */
+    private function sanitize_contact( array $input ): array {
+        $posted = is_array( $input['contact'] ?? null ) ? $input['contact'] : [];
+        $emails = is_array( $posted['emails'] ?? null ) ? array_values( $posted['emails'] ) : [];
+        $hours  = is_array( $posted['hours'] ?? null ) ? $posted['hours'] : [];
+        $names  = Footer::day_names();
+
+        $contact = [
+            'street' => sanitize_text_field( (string) ( $posted['street'] ?? '' ) ),
+            'city'   => sanitize_text_field( (string) ( $posted['city'] ?? '' ) ),
+            'access' => sanitize_textarea_field( (string) ( $posted['access'] ?? '' ) ),
+            'phone'  => sanitize_text_field( (string) ( $posted['phone'] ?? '' ) ),
+            'emails' => [],
+            'hours'  => [],
+        ];
+
+        for ( $index = 0; $index < Footer::EMAIL_COUNT; $index++ ) {
+            $item  = is_array( $emails[ $index ] ?? null ) ? $emails[ $index ] : [];
+            $raw   = trim( (string) ( $item['email'] ?? '' ) );
+            $email = sanitize_email( $raw );
+
+            if ( '' !== $raw && ! is_email( $email ) ) {
+                add_settings_error(
+                    Footer::OPTION,
+                    'email-' . $index,
+                    /* translators: %d : numéro de l'e-mail (1 ou 2). */
+                    sprintf( __( 'E-mail %d : l\'adresse n\'est pas valide, elle a été retirée.', 'couturier' ), $index + 1 )
+                );
+                $email = '';
+            }
+
+            $contact['emails'][] = [
+                'label' => sanitize_text_field( (string) ( $item['label'] ?? '' ) ),
+                'email' => $email,
+            ];
+        }
+
+        foreach ( array_keys( Footer::DAYS ) as $day ) {
+            $slot  = is_array( $hours[ $day ] ?? null ) ? $hours[ $day ] : [];
+            $open  = trim( (string) ( $slot['open'] ?? '' ) );
+            $close = trim( (string) ( $slot['close'] ?? '' ) );
+
+            $contact['hours'][ $day ] = null;
+
+            if ( ! empty( $slot['closed'] ) || ( '' === $open && '' === $close ) ) {
+                continue;
+            }
+
+            if ( ! Footer::is_time( $open ) || ! Footer::is_time( $close ) || Footer::minutes( $close ) <= Footer::minutes( $open ) ) {
+                add_settings_error(
+                    Footer::OPTION,
+                    'hours-' . $day,
+                    /* translators: %s : jour de la semaine (« lundi »). */
+                    sprintf( __( 'Horaires du %s : il faut une heure d\'ouverture et une heure de fermeture plus tardive. Le jour a été enregistré fermé.', 'couturier' ), $names[ $day ][0] )
+                );
+                continue;
+            }
+
+            $contact['hours'][ $day ] = [ 'open' => $open, 'close' => $close ];
+        }
+
+        return $contact;
+    }
+
+    /**
+     * Réseaux sociaux : tableaux parallèles, dans l'ordre du formulaire ; réseaux de
+     * `Footer::NETWORKS` seulement, une fois chacun, adresse http(s).
+     *
+     * @param array<string, mixed> $input Valeurs postées.
+     * @return list<array{network: string, url: string, enabled: bool}>
+     */
+    private function sanitize_social( array $input ): array {
         $posted_social = is_array( $input['social'] ?? null ) ? $input['social'] : [];
         $networks      = array_values( (array) ( $posted_social['network'] ?? [] ) );
         $social_urls   = array_values( (array) ( $posted_social['url'] ?? [] ) );
@@ -318,22 +437,33 @@ final class FooterSettings implements FeatureInterface {
             ];
         }
 
-        return $this->sanitized = [
-            'certifications' => $certifications,
-            'social'         => $social,
-            'copyright'      => sanitize_text_field( (string) ( $input['copyright'] ?? '' ) ),
+        return $social;
+    }
+
+    /**
+     * Intitulés des onglets, dans l'ordre de `SECTIONS`.
+     *
+     * @return array<string, string>
+     */
+    private function tabs(): array {
+        return [
+            'certifications' => __( 'Logos de réassurance et certifications', 'couturier' ),
+            'contact'        => __( 'Nous trouver', 'couturier' ),
+            'social'         => __( 'Réseaux sociaux', 'couturier' ),
+            'copyright'      => __( 'Copyright', 'couturier' ),
         ];
     }
 
-    /** Affiche l'écran : certifications, réseaux sociaux, copyright. */
+    /** Affiche l'écran : barre d'onglets, puis le formulaire de l'onglet courant. */
     public function render(): void {
         if ( ! current_user_can( self::CAPABILITY ) ) {
             return;
         }
 
-        $settings = Footer::settings();
-        $errors   = array_column( get_settings_errors( Footer::OPTION ), 'code' );
-        $name     = static fn( string $field ): string => Footer::OPTION . '[' . $field . ']';
+        $tabs    = $this->tabs();
+        $current = sanitize_key( (string) ( $_GET['tab'] ?? '' ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- simple navigation.
+        $current = isset( $tabs[ $current ] ) ? $current : (string) array_key_first( $tabs );
+        $url     = admin_url( 'themes.php?page=' . $this->context->handle( Footer::MENU_SLUG ) );
 
         echo '<div class="wrap">';
         echo '<h1>' . esc_html( get_admin_page_title() ) . '</h1>';
@@ -348,10 +478,35 @@ final class FooterSettings implements FeatureInterface {
 
         settings_errors( Footer::OPTION );
 
-        echo '<form method="post" action="options.php" novalidate="novalidate">';
-        settings_fields( self::GROUP );
+        printf( '<nav class="nav-tab-wrapper" aria-label="%s">', esc_attr__( 'Sections du pied de page', 'couturier' ) );
+        foreach ( $tabs as $slug => $label ) {
+            printf(
+                '<a class="nav-tab%1$s" href="%2$s"%3$s>%4$s</a>',
+                $slug === $current ? ' nav-tab-active' : '',
+                esc_url( add_query_arg( 'tab', $slug, $url ) ),
+                $slug === $current ? ' aria-current="page"' : '',
+                esc_html( $label )
+            );
+        }
+        echo '</nav>';
 
-        // Certifications.
+        echo '<form method="post" action="options.php" novalidate="novalidate" class="couturier-footer-tab">';
+        settings_fields( self::GROUP );
+        printf( '<input type="hidden" name="%1$s" value="%2$s">', esc_attr( Footer::OPTION . '[_section]' ), esc_attr( $current ) );
+
+        match ( $current ) {
+            'certifications' => $this->render_certifications_tab(),
+            'contact'        => $this->render_contact_tab(),
+            'social'         => $this->render_social_tab(),
+            'copyright'      => $this->render_copyright_tab(),
+        };
+
+        submit_button();
+        echo '</form></div>';
+    }
+
+    /** Onglet des certifications : tableau réordonnable, gabarit de ligne, ajout. */
+    private function render_certifications_tab(): void {
         echo '<h2>' . esc_html__( 'Logos de réassurance et certifications', 'couturier' ) . '</h2>';
         echo '<p id="couturier-certifications-description">' . esc_html__( 'Logos affichés en tête du pied de page, dans cet ordre. Le texte alternatif de chaque image, saisi dans la médiathèque, sert d\'intitulé au logo : par exemple « Qualiopi, processus certifié ».', 'couturier' ) . '</p>';
 
@@ -380,7 +535,122 @@ final class FooterSettings implements FeatureInterface {
             esc_html__( 'Ajouter une certification', 'couturier' )
         );
 
-        // Réseaux sociaux.
+        // Annonces des déplacements, retraits et ajouts.
+        echo '<p class="screen-reader-text" role="status" id="couturier-footer-status"></p>';
+    }
+
+    /** Onglet « Nous trouver » : adresse, téléphone, e-mails, horaires d'accueil. */
+    private function render_contact_tab(): void {
+        $contact = Footer::contact();
+        $errors  = array_column( get_settings_errors( Footer::OPTION ), 'code' );
+        $field   = static fn( string $path ): string => Footer::OPTION . '[contact]' . $path;
+
+        echo '<h2>' . esc_html__( 'Nous trouver', 'couturier' ) . '</h2>';
+        echo '<p>' . esc_html__( 'Coordonnées affichées sous les logos, en trois colonnes : adresse, téléphone, horaires d\'accueil. Une colonne sans contenu n\'est pas affichée.', 'couturier' ) . '</p>';
+
+        echo '<table class="form-table" role="presentation"><tbody>';
+
+        // Adresse.
+        printf(
+            '<tr><th scope="row"><label for="couturier-contact-street">%1$s</label></th><td><input type="text" class="regular-text" id="couturier-contact-street" name="%2$s" value="%3$s" autocomplete="off"></td></tr>',
+            esc_html__( 'Adresse', 'couturier' ),
+            esc_attr( $field( '[street]' ) ),
+            esc_attr( $contact['street'] )
+        );
+        printf(
+            '<tr><th scope="row"><label for="couturier-contact-city">%1$s</label></th><td><input type="text" class="regular-text" id="couturier-contact-city" name="%2$s" value="%3$s" aria-describedby="couturier-contact-city-description" autocomplete="off"><p class="description" id="couturier-contact-city-description">%4$s</p></td></tr>',
+            esc_html__( 'Code postal et ville', 'couturier' ),
+            esc_attr( $field( '[city]' ) ),
+            esc_attr( $contact['city'] ),
+            esc_html__( 'Le bouton « Itinéraire » ouvre Google Maps sur l\'adresse et la ville saisies.', 'couturier' )
+        );
+        printf(
+            '<tr><th scope="row"><label for="couturier-contact-access">%1$s</label></th><td><textarea class="large-text" rows="2" id="couturier-contact-access" name="%2$s" aria-describedby="couturier-contact-access-description">%3$s</textarea><p class="description" id="couturier-contact-access-description">%4$s</p></td></tr>',
+            esc_html__( 'Accès', 'couturier' ),
+            esc_attr( $field( '[access]' ) ),
+            esc_textarea( $contact['access'] ),
+            esc_html__( 'Facultatif. Par exemple : « À 15 min de Dreux · Parking gratuit ».', 'couturier' )
+        );
+
+        // Téléphone.
+        printf(
+            '<tr><th scope="row"><label for="couturier-contact-phone">%1$s</label></th><td><input type="tel" class="regular-text" id="couturier-contact-phone" name="%2$s" value="%3$s" placeholder="02 37 00 00 00" autocomplete="off"></td></tr>',
+            esc_html__( 'Téléphone', 'couturier' ),
+            esc_attr( $field( '[phone]' ) ),
+            esc_attr( $contact['phone'] )
+        );
+
+        // E-mails : deux champs fixes, libellé et adresse.
+        $defaults = Footer::default_email_labels();
+
+        foreach ( $contact['emails'] as $index => $item ) {
+            $invalid = in_array( 'email-' . $index, $errors, true );
+
+            printf(
+                '<tr><th scope="row">%1$s</th><td><fieldset class="couturier-email-fields"><legend class="screen-reader-text">%1$s</legend><p><label for="couturier-contact-email-label-%2$d">%3$s</label><br><input type="text" class="regular-text" id="couturier-contact-email-label-%2$d" name="%4$s" value="%5$s" placeholder="%6$s" aria-describedby="couturier-contact-email-label-%2$d-description"><br><span class="description" id="couturier-contact-email-label-%2$d-description">%11$s</span></p><p><label for="couturier-contact-email-%2$d">%7$s</label><br><input type="email" class="regular-text" id="couturier-contact-email-%2$d" name="%8$s" value="%9$s" autocomplete="off"%10$s></p></fieldset></td></tr>',
+                /* translators: %d : numéro de l'e-mail (1 ou 2). */
+                esc_html( sprintf( __( 'E-mail %d', 'couturier' ), $index + 1 ) ),
+                (int) $index,
+                esc_html__( 'Libellé', 'couturier' ),
+                esc_attr( $field( '[emails][' . $index . '][label]' ) ),
+                esc_attr( $item['label'] ),
+                esc_attr( $defaults[ $index ] ?? '' ),
+                esc_html__( 'Adresse e-mail (vide : non affichée)', 'couturier' ),
+                esc_attr( $field( '[emails][' . $index . '][email]' ) ),
+                esc_attr( $item['email'] ),
+                $invalid ? ' aria-invalid="true" aria-describedby="' . esc_attr( 'setting-error-email-' . $index ) . '"' : '',
+                /* translators: %s : libellé par défaut de l'e-mail (« Auto-école »). */
+                esc_html( sprintf( __( 'Facultatif : si aucun libellé n\'est saisi, « %s » est affiché.', 'couturier' ), $defaults[ $index ] ?? '' ) )
+            );
+        }
+
+        // Horaires : un créneau par jour.
+        printf(
+            '<tr><th scope="row">%1$s</th><td><p class="description" id="couturier-hours-description">%2$s</p>',
+            esc_html__( 'Horaires d\'accueil', 'couturier' ),
+            esc_html__( 'Un créneau par jour, à l\'heure du site. Les jours consécutifs aux mêmes horaires sont regroupés à l\'affichage (« Lundi – vendredi »), et le badge « Ouvert · ferme à … » est calculé à partir de ces horaires. Un jour sans horaire est affiché « Fermé ».', 'couturier' )
+        );
+        printf(
+            '<table class="widefat striped couturier-hours" aria-describedby="couturier-hours-description"><thead><tr><th scope="col">%1$s</th><th scope="col">%2$s</th><th scope="col">%3$s</th><th scope="col">%4$s</th></tr></thead><tbody>',
+            esc_html__( 'Jour', 'couturier' ),
+            esc_html__( 'Fermé', 'couturier' ),
+            esc_html__( 'Ouverture', 'couturier' ),
+            esc_html__( 'Fermeture', 'couturier' )
+        );
+
+        foreach ( Footer::day_names() as $day => $names ) {
+            $slot    = $contact['hours'][ $day ];
+            $invalid = in_array( 'hours-' . $day, $errors, true )
+                ? ' aria-invalid="true" aria-describedby="' . esc_attr( 'setting-error-hours-' . $day ) . '"'
+                : '';
+
+            printf(
+                '<tr><th scope="row">%1$s</th><td><label><input type="checkbox" name="%2$s" value="1"%3$s><span class="screen-reader-text"> %4$s</span></label></td><td><input type="time" name="%5$s" value="%6$s" aria-label="%7$s"%8$s></td><td><input type="time" name="%9$s" value="%10$s" aria-label="%11$s"%8$s></td></tr>',
+                esc_html( mb_strtoupper( mb_substr( $names[0], 0, 1 ) ) . mb_substr( $names[0], 1 ) ),
+                esc_attr( $field( '[hours][' . $day . '][closed]' ) ),
+                checked( null === $slot, true, false ),
+                /* translators: %s : jour de la semaine (« lundi »). */
+                esc_html( sprintf( __( 'Fermé le %s', 'couturier' ), $names[0] ) ),
+                esc_attr( $field( '[hours][' . $day . '][open]' ) ),
+                esc_attr( $slot['open'] ?? '' ),
+                /* translators: %s : jour de la semaine (« lundi »). */
+                esc_attr( sprintf( __( 'Ouverture le %s', 'couturier' ), $names[0] ) ),
+                $invalid,
+                esc_attr( $field( '[hours][' . $day . '][close]' ) ),
+                esc_attr( $slot['close'] ?? '' ),
+                /* translators: %s : jour de la semaine (« lundi »). */
+                esc_attr( sprintf( __( 'Fermeture le %s', 'couturier' ), $names[0] ) )
+            );
+        }
+
+        echo '</tbody></table></td></tr>';
+        echo '</tbody></table>';
+    }
+
+    /** Onglet des réseaux sociaux : tableau réordonnable. */
+    private function render_social_tab(): void {
+        $errors = array_column( get_settings_errors( Footer::OPTION ), 'code' );
+
         echo '<h2>' . esc_html__( 'Réseaux sociaux', 'couturier' ) . '</h2>';
         echo '<p id="couturier-social-description">' . esc_html__( 'Pastilles affichées en bas du pied de page, dans cet ordre. Adresse complète de chaque page (https://…) : un réseau sans adresse, ou désactivé, n\'est pas affiché.', 'couturier' ) . '</p>';
 
@@ -399,24 +669,23 @@ final class FooterSettings implements FeatureInterface {
 
         echo '</tbody></table>';
 
-        // Annonces des déplacements, retraits et ajouts, communes aux deux tableaux.
+        // Annonces des déplacements.
         echo '<p class="screen-reader-text" role="status" id="couturier-footer-status"></p>';
+    }
 
-        // Copyright.
+    /** Onglet du copyright. */
+    private function render_copyright_tab(): void {
         echo '<h2>' . esc_html__( 'Copyright', 'couturier' ) . '</h2>';
         echo '<table class="form-table" role="presentation"><tbody>';
         printf(
             '<tr><th scope="row"><label for="couturier-footer-copyright">%1$s</label></th><td><input type="text" class="regular-text" id="couturier-footer-copyright" name="%2$s" value="%3$s" placeholder="%4$s" aria-describedby="couturier-footer-copyright-description"><p class="description" id="couturier-footer-copyright-description">%5$s</p></td></tr>',
             esc_html__( 'Texte', 'couturier' ),
-            esc_attr( $name( 'copyright' ) ),
-            esc_attr( $settings['copyright'] ),
+            esc_attr( Footer::OPTION . '[copyright]' ),
+            esc_attr( Footer::settings()['copyright'] ),
             esc_attr( Footer::default_copyright() ),
             esc_html__( 'Affiché après « © » et l\'année en cours, mise à jour automatiquement. Facultatif : le texte grisé s\'affiche si le champ est vide.', 'couturier' )
         );
         echo '</tbody></table>';
-
-        submit_button();
-        echo '</form></div>';
     }
 
     /**

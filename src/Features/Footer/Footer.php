@@ -18,8 +18,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  * (`FooterContext`). Elle n'ajoute aucun hook et n'est donc pas une feature.
  *
  * **Une option autoloadée** : certifications (image de la médiathèque, lien
- * facultatif, dans l'ordre d'affichage), adresses des réseaux sociaux, texte du
- * copyright. La lire ne coûte rien ; seules les images restent à résoudre.
+ * facultatif, dans l'ordre d'affichage), coordonnées du pré-footer « Nous trouver »
+ * (adresse, téléphone, deux e-mails, horaires d'accueil), adresses des réseaux
+ * sociaux, texte du copyright. La lire ne coûte rien ; seules les images restent à
+ * résoudre.
+ *
+ * **Horaires** : un créneau par jour au plus (`{ open, close }` en `HH:MM`, fuseau du
+ * site), `null` pour un jour fermé. L'affichage regroupe les jours consécutifs aux
+ * horaires identiques (`hours_rows()`) ; le badge « Ouvert · ferme à … » est calculé
+ * dans le navigateur à partir de `schedule()`, le cache de page figerait un calcul PHP.
  */
 final class Footer {
 
@@ -40,9 +47,24 @@ final class Footer {
         'youtube'   => 'YouTube',
     ];
 
+    /** Jours de la semaine, du lundi au dimanche : clé => numéro ISO 8601. */
+    public const DAYS = [
+        'mon' => 1,
+        'tue' => 2,
+        'wed' => 3,
+        'thu' => 4,
+        'fri' => 5,
+        'sat' => 6,
+        'sun' => 7,
+    ];
+
+    /** Nombre d'e-mails du pré-footer (champs fixes). */
+    public const EMAIL_COUNT = 2;
+
     /** Valeurs par défaut des champs. */
     private const DEFAULTS = [
         'certifications' => [],
+        'contact'        => [],
         'social'         => [],
         'copyright'      => '',
     ];
@@ -56,6 +78,214 @@ final class Footer {
         $stored = get_option( self::OPTION, [] );
 
         return array_merge( self::DEFAULTS, is_array( $stored ) ? array_intersect_key( $stored, self::DEFAULTS ) : [] );
+    }
+
+    /**
+     * Coordonnées du pré-footer, complétées par les valeurs par défaut : les deux
+     * e-mails sont toujours présents, et les sept jours dans l'ordre de `DAYS`.
+     *
+     * @return array{street: string, city: string, access: string, phone: string, emails: list<array{label: string, email: string}>, hours: array<string, array{open: string, close: string}|null>}
+     */
+    public static function contact(): array {
+        $stored = self::settings()['contact'];
+        $stored = is_array( $stored ) ? $stored : [];
+        $emails = is_array( $stored['emails'] ?? null ) ? array_values( $stored['emails'] ) : [];
+        $hours  = is_array( $stored['hours'] ?? null ) ? $stored['hours'] : [];
+
+        $contact = [
+            'street' => (string) ( $stored['street'] ?? '' ),
+            'city'   => (string) ( $stored['city'] ?? '' ),
+            'access' => (string) ( $stored['access'] ?? '' ),
+            'phone'  => (string) ( $stored['phone'] ?? '' ),
+            'emails' => [],
+            'hours'  => [],
+        ];
+
+        for ( $index = 0; $index < self::EMAIL_COUNT; $index++ ) {
+            $contact['emails'][] = [
+                'label' => (string) ( $emails[ $index ]['label'] ?? '' ),
+                'email' => (string) ( $emails[ $index ]['email'] ?? '' ),
+            ];
+        }
+
+        foreach ( array_keys( self::DAYS ) as $day ) {
+            $slot = $hours[ $day ] ?? null;
+
+            $contact['hours'][ $day ] = is_array( $slot ) && self::is_time( (string) ( $slot['open'] ?? '' ) ) && self::is_time( (string) ( $slot['close'] ?? '' ) )
+                ? [ 'open' => (string) $slot['open'], 'close' => (string) $slot['close'] ]
+                : null;
+        }
+
+        return $contact;
+    }
+
+    /**
+     * Libellés par défaut des e-mails, dans l'ordre des champs, proposés en exemple
+     * dans l'écran et affichés si le libellé est vide.
+     *
+     * @return list<string>
+     */
+    public static function default_email_labels(): array {
+        return [
+            __( 'Auto-école', 'couturier' ),
+            __( 'Entreprises', 'couturier' ),
+        ];
+    }
+
+    /**
+     * E-mails renseignés, avec leur libellé (celui saisi, à défaut celui par défaut).
+     *
+     * @return list<array{label: string, email: string}>
+     */
+    public static function emails(): array {
+        $defaults = self::default_email_labels();
+        $emails   = [];
+
+        foreach ( self::contact()['emails'] as $index => $item ) {
+            if ( '' === $item['email'] ) {
+                continue;
+            }
+
+            $emails[] = [
+                'label' => '' !== $item['label'] ? $item['label'] : ( $defaults[ $index ] ?? '' ),
+                'email' => $item['email'],
+            ];
+        }
+
+        return $emails;
+    }
+
+    /**
+     * Adresse d'itinéraire Google Maps vers l'adresse saisie (rue et ville), ou
+     * chaîne vide sans adresse. Pas de clé d'API : lien public d'itinéraire.
+     */
+    public static function directions_url(): string {
+        $contact = self::contact();
+        $address = trim( implode( ', ', array_filter( [ $contact['street'], $contact['city'] ] ) ) );
+
+        if ( '' === $address ) {
+            return '';
+        }
+
+        return add_query_arg(
+            [
+                'api'         => '1',
+                'destination' => rawurlencode( $address ),
+            ],
+            'https://www.google.com/maps/dir/'
+        );
+    }
+
+    /**
+     * Noms des jours : clé => [ nom, abréviation ], en minuscules.
+     *
+     * @return array<string, array{0: string, 1: string}>
+     */
+    public static function day_names(): array {
+        return [
+            'mon' => [ __( 'lundi', 'couturier' ), __( 'lun.', 'couturier' ) ],
+            'tue' => [ __( 'mardi', 'couturier' ), __( 'mar.', 'couturier' ) ],
+            'wed' => [ __( 'mercredi', 'couturier' ), __( 'mer.', 'couturier' ) ],
+            'thu' => [ __( 'jeudi', 'couturier' ), __( 'jeu.', 'couturier' ) ],
+            'fri' => [ __( 'vendredi', 'couturier' ), __( 'ven.', 'couturier' ) ],
+            'sat' => [ __( 'samedi', 'couturier' ), __( 'sam.', 'couturier' ) ],
+            'sun' => [ __( 'dimanche', 'couturier' ), __( 'dim.', 'couturier' ) ],
+        ];
+    }
+
+    /**
+     * Lignes d'horaires affichées : jours consécutifs aux horaires identiques
+     * regroupés (« Lundi – vendredi » / « Lun. – ven. » : « 8 h – 18 h »), jours
+     * fermés compris (« Fermé »). Liste vide si aucun jour n'est ouvert.
+     *
+     * @return list<array{label: string, short: string, hours: string}>
+     */
+    public static function hours_rows(): array {
+        $hours = self::contact()['hours'];
+
+        if ( [] === array_filter( $hours ) ) {
+            return [];
+        }
+
+        $names  = self::day_names();
+        $groups = [];
+
+        foreach ( $hours as $day => $slot ) {
+            $last = array_key_last( $groups );
+
+            if ( null !== $last && $groups[ $last ]['slot'] === $slot ) {
+                $groups[ $last ]['to'] = $day;
+                continue;
+            }
+
+            $groups[] = [ 'from' => $day, 'to' => $day, 'slot' => $slot ];
+        }
+
+        /* translators: %1$s : premier jour, %2$s : dernier jour (« lundi – vendredi »). */
+        $range = __( '%1$s – %2$s', 'couturier' );
+
+        return array_map(
+            static function ( array $group ) use ( $names, $range ): array {
+                $single = $group['from'] === $group['to'];
+
+                return [
+                    'label' => self::ucfirst( $single ? $names[ $group['from'] ][0] : sprintf( $range, $names[ $group['from'] ][0], $names[ $group['to'] ][0] ) ),
+                    'short' => self::ucfirst( $single ? $names[ $group['from'] ][1] : sprintf( $range, $names[ $group['from'] ][1], $names[ $group['to'] ][1] ) ),
+                    'hours' => null === $group['slot']
+                        ? __( 'Fermé', 'couturier' )
+                        /* translators: %1$s : heure d'ouverture, %2$s : heure de fermeture (« 8 h – 18 h »). */
+                        : sprintf( __( '%1$s – %2$s', 'couturier' ), self::format_time( $group['slot']['open'] ), self::format_time( $group['slot']['close'] ) ),
+                ];
+            },
+            $groups
+        );
+    }
+
+    /**
+     * Horaires pour le badge d'état calculé dans le navigateur : numéro ISO du jour
+     * => [ ouverture, fermeture ] en minutes depuis minuit, `null` si fermé.
+     *
+     * @return array<int, array{0: int, 1: int}|null>
+     */
+    public static function schedule(): array {
+        $schedule = [];
+
+        foreach ( self::contact()['hours'] as $day => $slot ) {
+            $schedule[ self::DAYS[ $day ] ] = null === $slot ? null : [ self::minutes( $slot['open'] ), self::minutes( $slot['close'] ) ];
+        }
+
+        return $schedule;
+    }
+
+    /** Heure `HH:MM` à la française : « 8 h », « 17 h 30 » (espaces insécables). */
+    public static function format_time( string $time ): string {
+        [ $hours, $minutes ] = array_map( 'intval', explode( ':', $time ) + [ 1 => '0' ] );
+
+        $formatted = 0 === $minutes
+            /* translators: %d : heure pleine (« 8 h »). */
+            ? sprintf( __( '%d h', 'couturier' ), $hours )
+            /* translators: %1$d : heure, %2$02d : minutes (« 17 h 30 »). */
+            : sprintf( __( '%1$d h %2$02d', 'couturier' ), $hours, $minutes );
+
+        // Insécables : « 17 h 30 » ne se coupe jamais en fin de ligne.
+        return str_replace( ' ', "\u{00A0}", $formatted );
+    }
+
+    /** Vrai pour une heure valide au format `HH:MM` (00:00 à 23:59). */
+    public static function is_time( string $time ): bool {
+        return 1 === preg_match( '/^([01]\d|2[0-3]):[0-5]\d$/', $time );
+    }
+
+    /** Minutes depuis minuit d'une heure `HH:MM`. */
+    public static function minutes( string $time ): int {
+        [ $hours, $minutes ] = array_map( 'intval', explode( ':', $time ) + [ 1 => '0' ] );
+
+        return $hours * 60 + $minutes;
+    }
+
+    /** Première lettre en capitale (multioctet : « école » → « École »). */
+    private static function ucfirst( string $text ): string {
+        return mb_strtoupper( mb_substr( $text, 0, 1 ) ) . mb_substr( $text, 1 );
     }
 
     /** Texte du copyright, après l'année : celui saisi, ou celui par défaut. */
