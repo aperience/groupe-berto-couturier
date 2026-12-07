@@ -8,7 +8,11 @@
  * `data-opens-tomorrow`, `data-opens-later` (cf. `partials/footer/contact.twig`).
  *
  * Le badge est rendu `hidden` : sans JS, ou sans aucun jour ouvert, il reste masqué.
- * Contenu fixé au chargement, pas de région `aria-live` : rien n'est annoncé.
+ *
+ * Mis à jour au début de chaque minute (passage de 18 h 00 sur une page restée
+ * ouverte) et au retour sur l'onglet (les navigateurs ralentissent les minuteries
+ * des onglets en arrière-plan). Pas de région `aria-live` : le changement, en bas
+ * de page, n'est pas annoncé.
  */
 const ISO_DAYS = { Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6, Sun: 7 };
 
@@ -64,19 +68,38 @@ const statusText = ( badge, schedule, { day, minutes } ) => {
 	return '';
 };
 
-document.querySelectorAll( '.footer-contact__status' ).forEach( ( badge ) => {
-	let schedule;
-
+const badges = [ ...document.querySelectorAll( '.footer-contact__status' ) ].flatMap( ( badge ) => {
 	try {
-		schedule = JSON.parse( badge.dataset.schedule || '{}' );
+		return [ { badge, schedule: JSON.parse( badge.dataset.schedule || '{}' ) } ];
 	} catch {
-		return;
-	}
-
-	const text = statusText( badge, schedule, now( badge.dataset.timezone ) );
-
-	if ( text ) {
-		badge.textContent = text;
-		badge.hidden = false;
+		return [];
 	}
 } );
+
+/** Recalcule chaque badge ; le DOM n'est touché que si le texte change. */
+const update = () => {
+	badges.forEach( ( { badge, schedule } ) => {
+		const text = statusText( badge, schedule, now( badge.dataset.timezone ) );
+
+		if ( text !== badge.textContent ) {
+			badge.textContent = text;
+		}
+
+		badge.hidden = '' === text;
+	} );
+};
+
+/** Recalcule au début de la minute suivante, puis de minute en minute. */
+const tick = () => {
+	update();
+	setTimeout( tick, 60000 - ( Date.now() % 60000 ) );
+};
+
+if ( badges.length ) {
+	tick();
+	document.addEventListener( 'visibilitychange', () => {
+		if ( 'visible' === document.visibilityState ) {
+			update();
+		}
+	} );
+}

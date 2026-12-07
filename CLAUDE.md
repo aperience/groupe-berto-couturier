@@ -1021,7 +1021,9 @@ Textes blancs (`text-on-footer`, 9,25 et 11,6:1), intitulés de « Nous trouver 
     « … ouvre lundi à … ») : calculé **dans le navigateur** par `resources/js/footer-status.js`, à
     l'heure du site (`data-timezone`, `Intl.DateTimeFormat`), depuis `Footer::schedule()` (minutes et
     heures déjà mises en forme) et les textes traduits en `data-*` — le cache de page figerait un
-    calcul PHP. Rendu `hidden` : masqué sans JS ou sans jour ouvert ; pas de région `aria-live`.
+    calcul PHP. Recalculé au début de chaque minute et au retour sur l'onglet (`visibilitychange`) :
+    il change à 18 h 00 sur une page restée ouverte. Rendu `hidden` : masqué sans JS ou sans jour
+    ouvert ; pas de région `aria-live` (changement non annoncé).
     Ni jours fériés ni fermetures exceptionnelles.
   - Ordre du HTML = ordre desktop (Adresse, Téléphone, Horaires) ; en mobile, `order` remonte
     Téléphone en tête comme la maquette (conforme : colonnes indépendantes, WCAG 1.3.2 / 2.4.3).
