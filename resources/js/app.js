@@ -26,6 +26,8 @@ import './megaMenu.js';
 import './mobileMenu.js';
 // Header masqué au défilement vers le bas, réaffiché en remontant.
 import './scrollHeader.js';
+// Badge « Ouvert · ferme à … » des horaires d'accueil du pied de page.
+import './footer-status.js';
 
 
 printCredits()

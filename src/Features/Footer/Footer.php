@@ -195,8 +195,13 @@ final class Footer {
 
     /**
      * Lignes d'horaires affichées : jours consécutifs aux horaires identiques
-     * regroupés (« Lundi – vendredi » / « Lun. – ven. » : « 8 h – 18 h »), jours
-     * fermés compris (« Fermé »). Liste vide si aucun jour n'est ouvert.
+     * regroupés (« Lundi – vendredi » : « 8 h – 18 h » ; deux jours seulement :
+     * « Lundi et mardi »), jours fermés compris (« Fermé »). Liste vide si aucun
+     * jour n'est ouvert.
+     *
+     * `short` : libellé mobile, abrégé pour plusieurs jours seulement (« Lun. – ven. »,
+     * « Lun. et mar. ») ;
+     * un jour seul garde son nom entier (« Samedi »), comme sur la maquette.
      *
      * @return list<array{label: string, short: string, hours: string}>
      */
@@ -221,16 +226,23 @@ final class Footer {
             $groups[] = [ 'from' => $day, 'to' => $day, 'slot' => $slot ];
         }
 
-        /* translators: %1$s : premier jour, %2$s : dernier jour (« lundi – vendredi »). */
+        /* translators: %1$s : premier jour, %2$s : dernier jour d'au moins trois jours consécutifs (« lundi – vendredi »). */
         $range = __( '%1$s – %2$s', 'couturier' );
+        /* translators: %1$s, %2$s : deux jours consécutifs (« lundi et mardi »). */
+        $pair = __( '%1$s et %2$s', 'couturier' );
 
         return array_map(
-            static function ( array $group ) use ( $names, $range ): array {
+            static function ( array $group ) use ( $names, $range, $pair ): array {
                 $single = $group['from'] === $group['to'];
+
+                // Deux jours : « lundi et mardi » ; trois et plus : « lundi – vendredi ».
+                if ( ! $single && 1 === self::DAYS[ $group['to'] ] - self::DAYS[ $group['from'] ] ) {
+                    $range = $pair;
+                }
 
                 return [
                     'label' => self::ucfirst( $single ? $names[ $group['from'] ][0] : sprintf( $range, $names[ $group['from'] ][0], $names[ $group['to'] ][0] ) ),
-                    'short' => self::ucfirst( $single ? $names[ $group['from'] ][1] : sprintf( $range, $names[ $group['from'] ][1], $names[ $group['to'] ][1] ) ),
+                    'short' => self::ucfirst( $single ? $names[ $group['from'] ][0] : sprintf( $range, $names[ $group['from'] ][1], $names[ $group['to'] ][1] ) ),
                     'hours' => null === $group['slot']
                         ? __( 'Fermé', 'couturier' )
                         /* translators: %1$s : heure d'ouverture, %2$s : heure de fermeture (« 8 h – 18 h »). */
@@ -242,16 +254,23 @@ final class Footer {
     }
 
     /**
-     * Horaires pour le badge d'état calculé dans le navigateur : numéro ISO du jour
-     * => [ ouverture, fermeture ] en minutes depuis minuit, `null` si fermé.
+     * Horaires pour le badge d'état calculé dans le navigateur, par numéro ISO du
+     * jour : nom du jour, puis, s'il est ouvert, ouverture et fermeture en minutes
+     * depuis minuit et déjà mises en forme (« 8 h ») — le JS n'a rien à traduire.
      *
-     * @return array<int, array{0: int, 1: int}|null>
+     * @return array<int, array{day: string, open?: int, close?: int, open_label?: string, close_label?: string}>
      */
     public static function schedule(): array {
+        $names    = self::day_names();
         $schedule = [];
 
         foreach ( self::contact()['hours'] as $day => $slot ) {
-            $schedule[ self::DAYS[ $day ] ] = null === $slot ? null : [ self::minutes( $slot['open'] ), self::minutes( $slot['close'] ) ];
+            $schedule[ self::DAYS[ $day ] ] = [ 'day' => $names[ $day ][0] ] + ( null === $slot ? [] : [
+                'open'        => self::minutes( $slot['open'] ),
+                'close'       => self::minutes( $slot['close'] ),
+                'open_label'  => self::format_time( $slot['open'] ),
+                'close_label' => self::format_time( $slot['close'] ),
+            ] );
         }
 
         return $schedule;

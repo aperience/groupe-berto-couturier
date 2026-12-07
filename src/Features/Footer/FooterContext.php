@@ -10,6 +10,7 @@ declare(strict_types=1);
 namespace Theme\Features\Footer;
 
 use Deefuse\ThemeCore\Contracts\FeatureInterface;
+use Theme\Features\Contacts\Contact;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -17,8 +18,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 /**
  * Ajoute `footer` au contexte Timber de toutes les pages :
- * `{ certifications: [{ image, url }], social: [{ network, name, url }], copyright }` —
+ * `{ certifications: [{ image, url }], contact, social: [{ network, name, url }], copyright }` —
  * certifications actives et réseaux renseignés seulement.
+ *
+ * `contact` (pré-footer « Nous trouver ») : `{ street, city, access, phone, tel_href,
+ * emails: [{ label, email }], directions_url, hours: [{ label, short, hours }],
+ * schedule, timezone }` ; `null` si aucune des trois colonnes n'a de contenu.
  *
  * `image` est le HTML de `wp_get_attachment_image()` (chargement différé), avec le
  * texte alternatif de la médiathèque, à défaut le titre de l'image : le logo est
@@ -39,7 +44,7 @@ final class FooterContext implements FeatureInterface {
 
     /** Courte description affichée sur la page « Fonctionnalités du thème ». */
     public function description(): string {
-        return __( 'Expose aux templates les réglages du pied de page (certifications, réseaux sociaux, copyright).', 'couturier' );
+        return __( 'Expose aux templates les réglages du pied de page (certifications, coordonnées et horaires, réseaux sociaux, copyright).', 'couturier' );
     }
 
     /**
@@ -66,10 +71,41 @@ final class FooterContext implements FeatureInterface {
                 ],
                 Footer::active_certifications()
             ),
+            'contact'        => $this->contact(),
             'social'         => Footer::social(),
             'copyright'      => Footer::copyright(),
         ];
 
         return $context;
+    }
+
+    /**
+     * Données du pré-footer « Nous trouver », ou `null` si l'adresse, le téléphone,
+     * les e-mails et les horaires sont tous vides.
+     *
+     * @return array<string, mixed>|null
+     */
+    private function contact(): ?array {
+        $contact = Footer::contact();
+        $emails  = Footer::emails();
+        $hours   = Footer::hours_rows();
+        $address = '' !== $contact['street'] || '' !== $contact['city'];
+
+        if ( ! $address && '' === $contact['phone'] && [] === $emails && [] === $hours ) {
+            return null;
+        }
+
+        return [
+            'street'         => $contact['street'],
+            'city'           => $contact['city'],
+            'access'         => $contact['access'],
+            'phone'          => $contact['phone'],
+            'tel_href'       => Contact::tel_href( $contact['phone'] ),
+            'emails'         => $emails,
+            'directions_url' => Footer::directions_url(),
+            'hours'          => $hours,
+            'schedule'       => [] !== $hours ? Footer::schedule() : [],
+            'timezone'       => wp_timezone_string(),
+        ];
     }
 }

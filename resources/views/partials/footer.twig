@@ -3,6 +3,12 @@
         {% include 'partials/footer/certifications.twig' %}
     {% endif %}
 
+    {% if footer.contact %}
+        <div class="container">
+            {% include 'partials/footer/contact.twig' with { contact: footer.contact } only %}
+        </div>
+    {% endif %}
+
     <div class="site-footer__body">
         <div class="container">
             {% if footer_menu %}

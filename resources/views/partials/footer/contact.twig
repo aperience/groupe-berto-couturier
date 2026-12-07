@@ -1,0 +1,112 @@
+{#
+    Pré-footer « Nous trouver » : adresse, téléphone et e-mails, horaires d'accueil.
+    Données : `footer.contact` (feature Footer\FooterContext, onglet « Nous trouver » de
+    l'écran « Pied de page ») ; une colonne sans contenu n'est pas rendue.
+
+    Ordre du HTML = ordre desktop (Adresse, Téléphone, Horaires) ; en mobile, le CSS
+    remonte la colonne Téléphone en tête, comme la maquette.
+
+    Pas de titre visible dans la maquette : titre masqué (`h2`), pour que la section
+    figure dans le plan de la page ; intitulés de colonne en `h3`.
+
+    Badge d'état (« Ouvert · ferme à 18 h ») : rendu `hidden`, rempli et affiché par
+    `resources/js/footer-status.js` à partir de `data-schedule` (heure du site) — le
+    cache de page figerait un calcul PHP. Sans JS, il reste masqué.
+#}
+{% set address = [contact.street, contact.city]|filter(line => line is not empty) %}
+
+<section class="footer-contact" aria-labelledby="footer-contact-title">
+    <h2 id="footer-contact-title" class="visually-hidden">{{ __('Nous trouver', 'couturier') }}</h2>
+
+    {% if address %}
+        <div class="footer-contact__column footer-contact__column--address">
+            <h3 class="footer-contact__title">{{ __('Adresse', 'couturier') }}</h3>
+
+            <p class="footer-contact__address">
+                {%- for line in address -%}
+                    {{ line }}{% if not loop.last %}<br>{% endif %}
+                {%- endfor -%}
+            </p>
+
+            {% if contact.access %}
+                <p class="footer-contact__text">{{ contact.access|nl2br }}</p>
+            {% endif %}
+
+            {% if contact.directions_url %}
+                {# translators: %s : adresse du centre. #}
+                {% set directions_hint = __('vers %s (nouvel onglet)', 'couturier')|format(address|join(', ')) %}
+                <a class="footer-contact__button footer-contact__button--directions" href="{{ contact.directions_url|e('esc_url')|raw }}" target="_blank" rel="noopener">
+                    {{- __('Itinéraire', 'couturier') }}<span class="visually-hidden"> {{ directions_hint }}</span>
+                </a>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if contact.phone or contact.emails %}
+        <div class="footer-contact__column footer-contact__column--phone">
+            <h3 class="footer-contact__title">{{ __('Téléphone', 'couturier') }}</h3>
+
+            {% if contact.phone %}
+                <p class="footer-contact__phone">
+                    {# « Appeler le » : visible en mobile (bouton), masqué en desktop mais toujours lu. #}
+                    {% if contact.tel_href %}
+                        <a class="footer-contact__call" href="{{ contact.tel_href|e('esc_url')|raw }}">
+                            {{- '' -}}
+                            <span class="footer-contact__call-prefix">{{ __('Appeler le', 'couturier') }} </span>{{ contact.phone -}}
+                        </a>
+                    {% else %}
+                        {{ contact.phone }}
+                    {% endif %}
+                </p>
+            {% endif %}
+
+            {% if contact.emails %}
+                <dl class="footer-contact__emails">
+                    {% for item in contact.emails %}
+                        <div class="footer-contact__email">
+                            <dt>{{ item.label }}</dt>
+                            <dd><a href="{{ ('mailto:' ~ item.email)|e('esc_url')|raw }}">{{ item.email }}</a></dd>
+                        </div>
+                    {% endfor %}
+                </dl>
+            {% endif %}
+        </div>
+    {% endif %}
+
+    {% if contact.hours %}
+        <div class="footer-contact__column footer-contact__column--hours">
+            <div class="footer-contact__heading">
+                <h3 class="footer-contact__title">{{ __("Horaires d'accueil", 'couturier') }}</h3>
+
+                <p class="footer-contact__status" hidden
+                   data-schedule="{{ contact.schedule|json_encode }}"
+                   data-timezone="{{ contact.timezone }}"
+                   {# translators: %s : heure de fermeture (« 18 h »). #}
+                   data-open="{{ __('Ouvert · ferme à %s', 'couturier') }}"
+                   {# translators: %s : heure d'ouverture (« 8 h »). #}
+                   data-opens-today="{{ __('Fermé · ouvre à %s', 'couturier') }}"
+                   {# translators: %s : heure d'ouverture (« 8 h »). #}
+                   data-opens-tomorrow="{{ __('Fermé · ouvre demain à %s', 'couturier') }}"
+                   {# translators: %1$s : jour (« lundi »), %2$s : heure d'ouverture (« 8 h »). #}
+                   data-opens-later="{{ __('Fermé · ouvre %1$s à %2$s', 'couturier') }}"></p>
+            </div>
+
+            {# Libellé abrégé en mobile : le libellé entier reste lu par les lecteurs d'écran. #}
+            <dl class="footer-contact__hours">
+                {% for row in contact.hours %}
+                    <div class="footer-contact__hours-row">
+                        <dt>
+                            {%- if row.short != row.label -%}
+                                <span class="footer-contact__day footer-contact__day--long">{{ row.label }}</span>
+                                <span class="footer-contact__day footer-contact__day--short" aria-hidden="true">{{ row.short }}</span>
+                            {%- else -%}
+                                {{ row.label }}
+                            {%- endif -%}
+                        </dt>
+                        <dd>{{ row.hours }}</dd>
+                    </div>
+                {% endfor %}
+            </dl>
+        </div>
+    {% endif %}
+</section>
