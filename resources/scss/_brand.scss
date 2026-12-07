@@ -85,7 +85,10 @@ $ds-semantic-colors: (
     surface-petrol-faint:(petrol, 50),
     surface-muted:       (neutral, 50), // Questions de la FAQ, ouvertes ou fermées
     surface-danger-soft: (red, 100),
-    surface-footer:      (orange, 500),
+    // Pied de page (maquette v2, Figma 1745:2904) : bande des menus et mentions,
+    // et bandeau du haut (desktop) ou carte « Nous trouver » (mobile), plus clair.
+    surface-footer:        (petrol, 700),
+    surface-footer-raised: (petrol, 500),
 
     text-default:        (petrol, 900),
     text-heading:        (petrol, 500),
@@ -97,11 +100,11 @@ $ds-semantic-colors: (
     text-accent:         (orange, 700),
     text-accent-on-dark: (orange, 500),
     text-danger:         (red, 500),
-    // ⚠️ Accessibilité : blanc sur l'orange du footer (`surface-footer`), comme la
-    // maquette, en dérogation à `text-on-accent` — 2,8:1, sous l'AA (WCAG 1.4.3,
-    // 1.4.11). Choix du client (2026-10-28), validation reportée. Correctif :
-    // `text-on-accent`, ou fond orange/700 (blanc à 4,99:1).
+    // Texte du pied de page : blanc sur pétrole/700 (11,6:1) et pétrole/500
+    // (9,25:1) ; intitulés des colonnes « Nous trouver » en pêche/100 (8,7:1 sur
+    // pétrole/500, 10,9:1 sur pétrole/700).
     text-on-footer:      (neutral, 0),
+    text-footer-eyebrow: (peach, 100),
 
     border-subtle:       (petrol, 100),
     border-strong:       (petrol, 500),
@@ -203,6 +206,16 @@ $ds-text-styles: (
     // Pied de page (maquette du footer, hors planche) : titres de colonne, liens.
     footer-title: (family: body,   weight: 700, size: (15, 15),     line: (20, 20)),
     footer-link:  (family: body,   weight: 400, size: (13, 13),     line: (18, 18)),
+    // Pré-footer « Nous trouver » (Figma 1745:2904, 1745:2957) : intitulés de colonne
+    // en capitales (+0,96 px), adresse, numéro de téléphone (desktop), textes
+    // (accès, e-mails, horaires), libellés des e-mails et badge d'ouverture.
+    footer-eyebrow:     (family: body, weight: 700, size: (12, 12), line: (15, 15), uppercase: true, tracking: 0.96),
+    footer-address:     (family: body, weight: 700, size: (17, 18), line: (24.5, 26)),
+    footer-phone:       (family: body, weight: 700, size: (26, 26), line: (32, 32)),
+    footer-text:        (family: body, weight: 400, size: (14, 15), line: (21, 22.5)),
+    footer-email-label: (family: body, weight: 700, size: (12, 12), line: (18, 18)),
+    footer-hours:       (family: body, weight: 400, size: (15, 15), line: (22.5, 22.5)),
+    footer-badge:       (family: body, weight: 700, size: (12, 12), line: (16, 16)),
     // Bloc « Appel à l'action » (maquette du CTA, hors planche) : titre en Black
     // (900), aux tailles du H1 ; texte de 16 px (interligne de Body L mobile).
     cta-title:    (family: heading, weight: 900, size: (32, 46),    line: (34, 49)),

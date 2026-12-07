@@ -1,16 +1,40 @@
 // ─── Pied de page ─────────────────────────────────────────────────────────────
 //
-// Rendu par `partials/footer.twig` : fond orange à coins supérieurs arrondis,
-// navigation en colonnes (2 en mobile, 4 à partir de `lg`).
+// Rendu par `partials/footer.twig` (maquette v2, Figma desktop 1745:2904, mobile
+// 1745:2957) : fond pétrole à coins supérieurs arrondis, logos des certifications,
+// pré-footer « Nous trouver », navigation en colonnes (2 en mobile, 4 à partir de
+// `lg`), barre du bas.
 //
-// ⚠️ Accessibilité : titres de colonne, texte et leur focus en blanc sur l'orange
-// (`text-on-footer` sur `surface-footer`), comme la maquette — 2,8:1, sous l'AA
-// (WCAG 1.4.3, 1.4.11). Dérogation acceptée par le client pour l'instant, cf.
-// `_brand.scss`.
+// Deux pétroles : `surface-footer` (pétrole/700) et `surface-footer-raised`
+// (pétrole/500, plus clair). Mobile : tout le pied de page en 700, « Nous trouver »
+// en carte 500. Desktop : bandeau du haut en 500 (logos et « Nous trouver »), puis
+// menus et barre du bas sur une bande en 700. Textes blancs (9,25:1 et 11,6:1).
 
 @use "sass:map";
 
-// Le fond orange est un pseudo-élément qui commence sous le haut de la carte des
+// Icônes peintes en `currentColor` à travers un SVG en masque, comme celles du
+// header (cf. partials/_header.scss).
+@mixin footer-icon($file, $size: to-rem(18)) {
+    content: "";
+    flex: 0 0 auto;
+    width: $size;
+    height: $size;
+    background-color: currentColor;
+    // Chemin relatif à l'entrée, pas au partial : PhpStorm ne le résout pas.
+    // noinspection CssUnknownTarget
+    mask: url("~images/icons/#{$file}.svg") center / contain no-repeat;
+}
+
+// Contour de focus des liens du pied de page : `currentColor` (blanc sur pétrole).
+@mixin footer-focus($radius: var(--bs-border-radius-sm)) {
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+        border-radius: $radius;
+    }
+}
+
+// Le fond est un pseudo-élément qui commence sous le haut de la carte des
 // certifications : la carte blanche, à coins inférieurs arrondis, chevauche ainsi
 // son bord supérieur, comme sur la maquette.
 .site-footer {
@@ -33,6 +57,11 @@
         z-index: -1;
         background-color: var(--color-surface-footer);
         border-radius: var(--bs-border-radius-xl) var(--bs-border-radius-xl) 0 0;
+
+        // Desktop : bandeau du haut plus clair ; la bande des menus a son propre fond.
+        @include media-breakpoint-up(lg) {
+            background-color: var(--color-surface-footer-raised);
+        }
     }
 
     // Sans certifications, rien ne dépasse au-dessus du fond.
@@ -41,14 +70,12 @@
     }
 }
 
-.site-footer__body {
-    padding-block: var(--space-40) var(--space-64);
+.site-footer {
     color: var(--color-text-on-footer);
 
-    @include media-breakpoint-up(lg) {
-        padding-top: var(--space-64);
-    }
-
+    // Liens du pied de page (menus, e-mails, barre du bas) : blancs, soulignés au
+    // survol. Hors texte courant (seuls dans leur ligne) : la couleur ne porte pas
+    // seule l'information (WCAG 1.4.1).
     a {
         color: inherit;
         text-decoration: none;
@@ -58,11 +85,16 @@
             text-decoration: underline;
         }
 
-        &:focus-visible {
-            outline: 2px solid currentColor;
-            outline-offset: 2px;
-            border-radius: var(--bs-border-radius-sm);
-        }
+        @include footer-focus;
+    }
+}
+
+.site-footer__body {
+    padding-block: var(--space-40) var(--space-32);
+
+    @include media-breakpoint-up(lg) {
+        padding-block: var(--space-40);
+        background-color: var(--color-surface-footer);
     }
 }
 
@@ -71,7 +103,7 @@
 // - Mobile : carte à 12 px des bords, 3 colonnes égales sur toute sa largeur,
 //   32 px entre les deux rangées.
 // - Desktop : carte plus large que le conteneur de 48 px de chaque côté ; les
-//   6 logos se partagent la largeur du conteneur (1136 px). Le fond orange coupe
+//   6 logos se partagent la largeur du conteneur (1136 px). Le fond pétrole coupe
 //   les logos vers leur tiers supérieur.
 // Logos : hauteur maximale (celle du plus haut de la maquette, 78 px) et largeur
 // maximale (celle du plus large, 134 px) ; en mobile, 104 × 62 px ;
@@ -155,6 +187,214 @@
     }
 }
 
+// ─── Nous trouver ─────────────────────────────────────────────────────────────
+// Rendu par `partials/footer/contact.twig`. Mobile : carte pétrole/500 arrondie,
+// colonnes empilées, Téléphone en tête (`order` ; le HTML garde l'ordre desktop),
+// boutons pleine largeur. Desktop (`lg`) : trois colonnes égales sur le bandeau du
+// haut, numéro en grand, « Appeler le » masqué (toujours lu).
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-28);
+    margin-top: var(--space-28);
+    padding: var(--space-24);
+    background-color: var(--color-surface-footer-raised);
+    border-radius: var(--bs-border-radius-lg);
+
+    @include media-breakpoint-up(lg) {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: var(--space-40);
+        margin-top: 0;
+        padding: var(--space-48) var(--space-48) var(--space-40);
+        background-color: transparent;
+        border-radius: 0;
+    }
+}
+
+.footer-contact__column {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-10);
+
+    @include media-breakpoint-up(lg) {
+        align-items: flex-start;
+    }
+
+    // Mobile : le téléphone en tête, comme la maquette.
+    &--phone {
+        order: -1;
+
+        @include media-breakpoint-up(lg) {
+            order: 0;
+        }
+    }
+}
+
+.footer-contact__heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-6) var(--space-10);
+}
+
+.footer-contact__title {
+    @include text-style(footer-eyebrow);
+    margin: 0;
+    color: var(--color-text-footer-eyebrow);
+}
+
+.footer-contact__address {
+    @include text-style(footer-address);
+    margin: 0;
+}
+
+.footer-contact__text {
+    @include text-style(footer-text);
+    margin: 0;
+}
+
+// Boutons blancs : « Itinéraire » partout, « Appeler le … » en mobile.
+@mixin footer-contact-button($icon) {
+    @include text-style(button);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-8);
+    min-height: to-rem(48);
+    padding: 0 var(--space-20);
+    background-color: var(--color-surface-card);
+
+    // `.site-footer &` : l'emporte sur la règle commune des liens (`.site-footer a`,
+    // blancs), comme le survol et le focus ci-dessous.
+    .site-footer & {
+        color: var(--color-text-heading);
+    }
+    border-radius: var(--bs-border-radius-pill);
+    transition: background-color .15s;
+
+    &::before {
+        @include footer-icon($icon);
+    }
+
+    .site-footer &:hover {
+        text-decoration: none;
+        background-color: var(--color-surface-petrol-soft);
+    }
+
+    // Contour blanc détaché du bouton, sur le pétrole : 9,25:1 (WCAG 2.4.7, 1.4.11).
+    .site-footer &:focus-visible {
+        outline-color: var(--color-text-on-footer);
+        border-radius: var(--bs-border-radius-pill);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+.footer-contact__button--directions {
+    @include footer-contact-button(directions);
+    margin-top: var(--space-6);
+}
+
+.footer-contact__phone {
+    margin: 0;
+
+    @include media-breakpoint-up(lg) {
+        @include text-style(footer-phone);
+    }
+}
+
+.footer-contact__call {
+    // Mobile : bouton pleine largeur « Appeler le 02 … ».
+    @include media-breakpoint-down(lg) {
+        @include footer-contact-button(phone);
+        display: flex;
+    }
+}
+
+// Desktop : le numéro seul est affiché ; « Appeler le » reste lu.
+.footer-contact__call-prefix {
+    @include media-breakpoint-up(lg) {
+        @include visually-hidden;
+    }
+}
+
+.footer-contact__emails {
+    margin: 0;
+
+    dt {
+        @include text-style(footer-email-label);
+    }
+
+    dd {
+        @include text-style(footer-text);
+        margin: 0;
+    }
+}
+
+.footer-contact__email + .footer-contact__email {
+    margin-top: var(--space-6);
+}
+
+// Badge d'ouverture : rendu `hidden`, rempli par `footer-status.js`.
+.footer-contact__status {
+    @include text-style(footer-badge);
+    margin: 0;
+    padding: to-rem(3) var(--space-10);
+    color: var(--color-text-heading);
+    background-color: var(--color-flag-bg);
+    border-radius: var(--bs-border-radius-pill);
+
+    &[hidden] {
+        display: none;
+    }
+}
+
+.footer-contact__hours {
+    @include text-style(footer-hours);
+    margin: 0;
+
+    dt {
+        font-weight: 500;
+    }
+
+    dd {
+        margin: 0;
+    }
+}
+
+.footer-contact__hours-row {
+    display: grid;
+    grid-template-columns: to-rem(110) minmax(0, 1fr);
+    gap: var(--space-16);
+
+    @include media-breakpoint-up(lg) {
+        grid-template-columns: to-rem(140) minmax(0, 1fr);
+    }
+
+    & + & {
+        margin-top: var(--space-4);
+    }
+}
+
+// Plusieurs jours : libellé abrégé en mobile (« Lun. – ven. »), entier en desktop.
+// En mobile, le libellé entier est masqué mais lu (l'abrégé est `aria-hidden`).
+.footer-contact__day--long {
+    @include media-breakpoint-down(lg) {
+        @include visually-hidden;
+    }
+}
+
+.footer-contact__day--short {
+    @include media-breakpoint-up(lg) {
+        display: none;
+    }
+}
+
 // ─── Navigation en colonnes ───────────────────────────────────────────────────
 
 .footer-nav {
@@ -174,14 +414,12 @@
     color: inherit;
 }
 
-// Liens en pétrole foncé (maquette) : 5,8:1 sur l'orange, conformes AA, comme
-// leur indicateur de focus (`currentColor`).
+// Liens blancs, comme leur indicateur de focus (`currentColor`).
 .footer-nav__list {
     // Sur la liste et non sur le lien : le lien est `inline-block`, sa ligne
     // garderait sinon l'interligne du corps de texte (24 px).
     @include text-style(footer-link);
     margin: 0;
-    color: var(--color-text-on-accent);
     padding: 0;
     list-style: none;
 
@@ -198,9 +436,9 @@
 }
 
 // ─── Réseaux sociaux ──────────────────────────────────────────────────────────
-// Pastilles de 40 px (cibles bien au-delà de 24 px, WCAG 2.5.8), fond blanc
-// (maquette, 2026-10-28), icône pétrole foncé comme les fichiers fournis :
-// 16,4:1, conforme (1.4.11). Au survol, fond pétrole très clair.
+// Pastilles de 40 px (cibles bien au-delà de 24 px, WCAG 2.5.8 ; 35 × 38 sur la
+// maquette), fond blanc à 14 % comme la maquette, icône pétrole/100 : 9,9:1 sur
+// le fond obtenu, conforme (1.4.11). Au survol, fond blanc à 24 %.
 
 .footer-social {
     display: flex;
@@ -217,13 +455,13 @@
     justify-content: center;
     width: to-rem(40);
     height: to-rem(40);
-    color: var(--color-text-on-accent);
-    background-color: var(--color-surface-card);
+    color: var(--color-surface-petrol-soft);
+    background-color: color-mix(in srgb, var(--color-text-on-footer) 14%, transparent);
     border-radius: var(--bs-border-radius-pill);
     transition: background-color .15s;
 
     &:hover {
-        background-color: var(--color-surface-petrol-faint);
+        background-color: color-mix(in srgb, var(--color-text-on-footer) 24%, transparent);
     }
 
     // La règle commune des liens du footer arrondit le contour à `--bs-border-radius-sm`.
@@ -237,22 +475,20 @@
 }
 
 .footer-social__icon {
-    width: to-rem(20);
-    height: to-rem(20);
+    width: to-rem(18);
+    height: to-rem(18);
 }
 
 // ─── Barre de bas de page ─────────────────────────────────────────────────────
 // Mobile : empilée. Desktop : sur une ligne, réseaux sociaux à gauche,
-// copyright et liens légaux à droite. Pétrole foncé, comme les liens de
-// la navigation : conforme AA.
+// copyright et liens légaux à droite. Blanc, comme les liens de la navigation.
 
 .footer-bottom {
     @include text-style(footer-link);
     display: flex;
     flex-direction: column;
     gap: var(--space-24);
-    margin-top: var(--space-48);
-    color: var(--color-text-on-accent);
+    margin-top: var(--space-32);
 
     @include media-breakpoint-up(lg) {
         flex-direction: row;

@@ -52,7 +52,8 @@
                     {% if contact.tel_href %}
                         <a class="footer-contact__call" href="{{ contact.tel_href|e('esc_url')|raw }}">
                             {{- '' -}}
-                            <span class="footer-contact__call-prefix">{{ __('Appeler le', 'couturier') }} </span>{{ contact.phone -}}
+                            <span><span class="footer-contact__call-prefix">{{ __('Appeler le', 'couturier') }} </span>{{ contact.phone }}</span>
+                            {{- '' -}}
                         </a>
                     {% else %}
                         {{ contact.phone }}
