@@ -227,9 +227,9 @@ final class Footer {
         }
 
         /* translators: %1$s : premier jour, %2$s : dernier jour d'au moins trois jours consécutifs (« lundi – vendredi »). */
-        $range = __( '%1$s – %2$s', 'couturier' );
+        $range = _x( '%1$s – %2$s', 'plage de jours', 'couturier' );
         /* translators: %1$s, %2$s : deux jours consécutifs (« lundi et mardi »). */
-        $pair = __( '%1$s et %2$s', 'couturier' );
+        $pair = _x( '%1$s et %2$s', 'deux jours', 'couturier' );
 
         return array_map(
             static function ( array $group ) use ( $names, $range, $pair ): array {
@@ -246,7 +246,7 @@ final class Footer {
                     'hours' => null === $group['slot']
                         ? __( 'Fermé', 'couturier' )
                         /* translators: %1$s : heure d'ouverture, %2$s : heure de fermeture (« 8 h – 18 h »). */
-                        : sprintf( __( '%1$s – %2$s', 'couturier' ), self::format_time( $group['slot']['open'] ), self::format_time( $group['slot']['close'] ) ),
+                        : sprintf( _x( '%1$s – %2$s', 'plage horaire', 'couturier' ), self::format_time( $group['slot']['open'] ), self::format_time( $group['slot']['close'] ) ),
                 ];
             },
             $groups

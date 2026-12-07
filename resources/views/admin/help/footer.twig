@@ -4,18 +4,20 @@
     ne peut pas modifier les menus), `networks` (noms des réseaux proposés).
 #}
 <h2>{{ __('Que contient le pied de page ?', 'couturier') }}</h2>
-<p>{{ __("Le pied de page s'affiche en bas de toutes les pages du site. Il se compose de quatre parties :", 'couturier') }}</p>
+<p>{{ __("Le pied de page s'affiche en bas de toutes les pages du site, sur fond bleu pétrole. Il se compose de cinq parties :", 'couturier') }}</p>
 <ul>
     <li><strong>{{ __('les logos de réassurance et de certification', 'couturier') }}</strong> {{ __('(Qualiopi, label…), dans une carte blanche en haut ;', 'couturier') }}</li>
-    <li><strong>{{ __('les colonnes de liens', 'couturier') }}</strong> {{ __("sur fond orange, chacune avec son titre ;", 'couturier') }}</li>
+    <li><strong>{{ __('« Nous trouver »', 'couturier') }}</strong> {{ __("en trois colonnes : adresse, téléphone et e-mails, horaires d'accueil ;", 'couturier') }}</li>
+    <li><strong>{{ __('les colonnes de liens', 'couturier') }}</strong> {{ __("chacune avec son titre ;", 'couturier') }}</li>
     <li><strong>{{ __('les réseaux sociaux', 'couturier') }}</strong> {{ __('sous forme de pastilles ;', 'couturier') }}</li>
     <li><strong>{{ __('la barre du bas', 'couturier') }}</strong> {{ __('avec le copyright et les liens légaux (mentions légales, confidentialité…).', 'couturier') }}</li>
 </ul>
 <p>
-    {{ __("Les logos, les réseaux sociaux et le copyright se règlent dans l'écran « Pied de page », sous Apparence.", 'couturier') }}
+    {{ __("Les logos, « Nous trouver », les réseaux sociaux et le copyright se règlent dans l'écran « Pied de page », sous Apparence, un onglet chacun.", 'couturier') }}
     <a href="{{ footer_url }}">{{ __("Ouvrir l'écran du pied de page", 'couturier') }}</a>
 </p>
 <p>{{ __("Après chaque modification, cliquez sur « Enregistrer les modifications » : le message « Réglages enregistrés. » confirme l'enregistrement, et le changement est visible aussitôt sur tout le site.", 'couturier') }}</p>
+<p>{{ __("Chaque onglet s'enregistre séparément : enregistrez avant de passer à l'onglet suivant, sinon les modifications de l'onglet quitté sont perdues. Les autres onglets ne sont jamais modifiés par l'enregistrement.", 'couturier') }}</p>
 
 <h2>{{ __('Logos de réassurance et certifications', 'couturier') }}</h2>
 <ol>
@@ -42,6 +44,28 @@
     <li>{{ __("Pour masquer un logo un temps sans le perdre, passez « Activer » sur « Non ». Pour le retirer définitivement, cliquez sur « Supprimer ».", 'couturier') }}</li>
     <li>{{ __("Pour remplacer un logo, cliquez sur « Changer » : le lien est conservé.", 'couturier') }}</li>
 </ul>
+
+<h2>{{ __('Nous trouver', 'couturier') }}</h2>
+<p>{{ __("Les coordonnées du centre, affichées sous les logos. Une colonne sans contenu n'est pas affichée ; si tout est vide, la partie entière disparaît.", 'couturier') }}</p>
+<ul>
+    <li>
+        <strong>{{ __('Adresse :', 'couturier') }}</strong>
+        {{ __("la rue, puis le code postal et la ville, et un court texte d'accès facultatif (parking, navettes…). Le bouton « Itinéraire » ouvre Google Maps sur cette adresse, dans un nouvel onglet : vérifiez-la en cliquant dessus sur le site.", 'couturier') }}
+    </li>
+    <li>
+        <strong>{{ __('Téléphone :', 'couturier') }}</strong>
+        {{ __("le numéro tel qu'il doit s'afficher (par exemple « 02 37 42 42 69 »). Sur mobile, il devient un bouton « Appeler le … ».", 'couturier') }}
+    </li>
+    <li>
+        <strong>{{ __('E-mails :', 'couturier') }}</strong>
+        {{ __("deux adresses, chacune avec son libellé. Un libellé laissé vide affiche « Auto-école » ou « Entreprises » ; une adresse laissée vide n'est pas affichée.", 'couturier') }}
+    </li>
+    <li>
+        <strong>{{ __("Horaires d'accueil :", 'couturier') }}</strong>
+        {{ __("une heure d'ouverture et une heure de fermeture par jour, ou la case « Fermé ». Les jours qui se suivent avec les mêmes horaires sont regroupés automatiquement (« Lundi – vendredi », « Lundi et mardi »).", 'couturier') }}
+    </li>
+</ul>
+<p>{{ __("Un badge à côté des horaires indique en direct si l'accueil est ouvert (« Ouvert · ferme à 18 h ») ou quand il ouvrira (« Fermé · ouvre demain à 8 h »). Il est calculé à partir des horaires saisis : il n'y a rien à mettre à jour. Les jours fériés et les fermetures exceptionnelles ne sont pas connus du site.", 'couturier') }}</p>
 
 <h2>{{ __('Réseaux sociaux', 'couturier') }}</h2>
 <p>
@@ -93,5 +117,6 @@
 <ul>
     <li>{{ __("Une adresse qui ne commence pas par http:// ou https:// est retirée à l'enregistrement : un message indique la ligne en cause. Corrigez-la et enregistrez à nouveau.", 'couturier') }}</li>
     <li>{{ __("Une certification ajoutée sans image est ignorée à l'enregistrement.", 'couturier') }}</li>
+    <li>{{ __("Une adresse e-mail non valide est retirée à l'enregistrement. Un jour dont l'heure de fermeture n'est pas après l'heure d'ouverture est enregistré « Fermé » : un message indique le jour en cause.", 'couturier') }}</li>
     <li>{{ __("Un logo n'apparaît pas sur le site ? Vérifiez que « Activer » est sur « Oui » et que l'image est toujours dans la médiathèque.", 'couturier') }}</li>
 </ul>

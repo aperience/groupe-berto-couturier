@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-03T15:09:28+00:00\n"
+"POT-Creation-Date: 2026-12-07T12:11:58+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: couturier\n"
@@ -144,6 +144,7 @@ msgid "Points de ramassage"
 msgstr ""
 
 #: blocks/pickup-map/render.php:100
+#: resources/views/admin/help/footer.twig:52
 msgid "Adresse :"
 msgstr ""
 
@@ -347,8 +348,8 @@ msgstr ""
 
 #: src/Features/Blog/CategoryImage.php:94
 #: src/Features/Blog/CategoryImage.php:138
-#: src/Features/Footer/FooterSettings.php:175
-#: src/Features/Footer/FooterSettings.php:496
+#: src/Features/Footer/FooterSettings.php:185
+#: src/Features/Footer/FooterSettings.php:765
 msgid "Changer"
 msgstr ""
 
@@ -367,7 +368,7 @@ msgid "Affichée à droite du titre dans l'en-tête de l'archive de la catégori
 msgstr ""
 
 #: src/Features/Blog/CategoryImage.php:137
-#: src/Features/Footer/FooterSettings.php:174
+#: src/Features/Footer/FooterSettings.php:184
 msgid "Utiliser cette image"
 msgstr ""
 
@@ -406,6 +407,8 @@ msgstr ""
 
 #: src/Features/Contacts/ContactMetaBox.php:86
 #: src/Features/Contacts/ContactMetaBox.php:188
+#: src/Features/Footer/FooterSettings.php:578
+#: resources/views/partials/footer/contact.twig:47
 msgid "Téléphone"
 msgstr ""
 
@@ -633,7 +636,7 @@ msgid "L'offre a été enregistrée mais désactivée : corrigez les erreurs ci-
 msgstr ""
 
 #: src/Features/CurrentOffer/CurrentOfferSettings.php:225
-#: src/Features/Footer/FooterSettings.php:346
+#: src/Features/Footer/FooterSettings.php:476
 #: src/Features/Navigation/HeaderSettings.php:228
 msgid "Réglages enregistrés."
 msgstr ""
@@ -668,7 +671,7 @@ msgid "Par exemple : Offre du moment"
 msgstr ""
 
 #: src/Features/CurrentOffer/CurrentOfferSettings.php:272
-#: src/Features/Footer/FooterSettings.php:410
+#: src/Features/Footer/FooterSettings.php:682
 #: src/Features/Navigation/MegaMenuFields.php:97
 #: blocks/compact-cta/index.js:62
 #: blocks/cta/index.js:85
@@ -741,193 +744,408 @@ msgstr ""
 msgid "Précharge les polices affichées en haut de chaque page, pour limiter le changement de police au chargement."
 msgstr ""
 
-#: src/Features/Footer/Footer.php:70
+#: src/Features/Footer/Footer.php:130
+msgid "Auto-école"
+msgstr ""
+
+#: src/Features/Footer/Footer.php:131
+msgid "Entreprises"
+msgstr ""
+
+#: src/Features/Footer/Footer.php:186
+msgid "lundi"
+msgstr ""
+
+#: src/Features/Footer/Footer.php:186
+msgid "lun."
+msgstr ""
+
+#: src/Features/Footer/Footer.php:187
+msgid "mardi"
+msgstr ""
+
+#: src/Features/Footer/Footer.php:187
+msgid "mar."
+msgstr ""
+
+#: src/Features/Footer/Footer.php:188
+msgid "mercredi"
+msgstr ""
+
+#: src/Features/Footer/Footer.php:188
+msgid "mer."
+msgstr ""
+
+#: src/Features/Footer/Footer.php:189
+msgid "jeudi"
+msgstr ""
+
+#: src/Features/Footer/Footer.php:189
+msgid "jeu."
+msgstr ""
+
+#: src/Features/Footer/Footer.php:190
+msgid "vendredi"
+msgstr ""
+
+#: src/Features/Footer/Footer.php:190
+msgid "ven."
+msgstr ""
+
+#: src/Features/Footer/Footer.php:191
+msgid "samedi"
+msgstr ""
+
+#: src/Features/Footer/Footer.php:191
+msgid "sam."
+msgstr ""
+
+#: src/Features/Footer/Footer.php:192
+msgid "dimanche"
+msgstr ""
+
+#: src/Features/Footer/Footer.php:192
+msgid "dim."
+msgstr ""
+
+#. translators: %1$s : premier jour, %2$s : dernier jour d'au moins trois jours consécutifs (« lundi – vendredi »).
+#: src/Features/Footer/Footer.php:230
+#, php-format
+msgctxt "plage de jours"
+msgid "%1$s – %2$s"
+msgstr ""
+
+#. translators: %1$s, %2$s : deux jours consécutifs (« lundi et mardi »).
+#: src/Features/Footer/Footer.php:232
+#, php-format
+msgctxt "deux jours"
+msgid "%1$s et %2$s"
+msgstr ""
+
+#: src/Features/Footer/Footer.php:247
+#: src/Features/Footer/FooterSettings.php:616
+msgid "Fermé"
+msgstr ""
+
+#. translators: %1$s : heure d'ouverture, %2$s : heure de fermeture (« 8 h – 18 h »).
+#: src/Features/Footer/Footer.php:249
+#, php-format
+msgctxt "plage horaire"
+msgid "%1$s – %2$s"
+msgstr ""
+
+#. translators: %d : heure pleine (« 8 h »).
+#: src/Features/Footer/Footer.php:285
+#, php-format
+msgid "%d h"
+msgstr ""
+
+#. translators: %1$d : heure, %2$02d : minutes (« 17 h 30 »).
+#: src/Features/Footer/Footer.php:287
+#, php-format
+msgid "%1$d h %2$02d"
+msgstr ""
+
+#: src/Features/Footer/Footer.php:319
 msgid "Groupe Couturier · Sainte-Gemme-Moronval (28)"
 msgstr ""
 
-#: src/Features/Footer/FooterContext.php:42
-msgid "Expose aux templates les réglages du pied de page (certifications, réseaux sociaux, copyright)."
+#: src/Features/Footer/FooterContext.php:47
+msgid "Expose aux templates les réglages du pied de page (certifications, coordonnées et horaires, réseaux sociaux, copyright)."
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:92
-msgid "Écran « Pied de page » : logos des certifications et leurs liens, réseaux sociaux, texte du copyright."
+#: src/Features/Footer/FooterSettings.php:102
+msgid "Écran « Pied de page », en onglets : logos des certifications et leurs liens, coordonnées et horaires d'accueil, réseaux sociaux, texte du copyright."
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:104
-#: src/Features/Footer/FooterSettings.php:105
-#: src/Features/Footer/FooterSettings.php:124
+#: src/Features/Footer/FooterSettings.php:114
+#: src/Features/Footer/FooterSettings.php:115
+#: src/Features/Footer/FooterSettings.php:134
 #: resources/views/partials/footer/nav.twig:10
 msgid "Pied de page"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:173
+#: src/Features/Footer/FooterSettings.php:183
 msgid "Logo de la certification"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:176
-#: src/Features/Footer/FooterSettings.php:578
+#: src/Features/Footer/FooterSettings.php:186
+#: src/Features/Footer/FooterSettings.php:847
 msgid "Oui"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:177
-#: src/Features/Footer/FooterSettings.php:578
+#: src/Features/Footer/FooterSettings.php:187
+#: src/Features/Footer/FooterSettings.php:847
 msgid "Non"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:178
+#: src/Features/Footer/FooterSettings.php:188
 msgid "Certification ajoutée. Choisissez son image."
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:179
+#: src/Features/Footer/FooterSettings.php:189
 msgid "Image choisie."
 msgstr ""
 
 #. translators: %d : numéro de la certification dans la liste.
-#: src/Features/Footer/FooterSettings.php:262
+#: src/Features/Footer/FooterSettings.php:301
 #, php-format
 msgid "Certification %d : aucune image choisie, elle a été ignorée."
 msgstr ""
 
 #. translators: %d : numéro de la certification dans la liste.
-#: src/Features/Footer/FooterSettings.php:277
+#: src/Features/Footer/FooterSettings.php:316
 #, php-format
 msgid "Certification %d : le lien n'est pas une adresse web valide (https://…), il a été retiré."
 msgstr ""
 
+#. translators: %d : numéro de l'e-mail (1 ou 2).
+#: src/Features/Footer/FooterSettings.php:362
+#, php-format
+msgid "E-mail %d : l'adresse n'est pas valide, elle a été retirée."
+msgstr ""
+
+#. translators: %s : jour de la semaine (« lundi »).
+#: src/Features/Footer/FooterSettings.php:389
+#, php-format
+msgid "Horaires du %s : il faut une heure d'ouverture et une heure de fermeture plus tardive. Le jour a été enregistré fermé."
+msgstr ""
+
 #. translators: %s : nom du réseau social.
-#: src/Features/Footer/FooterSettings.php:310
+#: src/Features/Footer/FooterSettings.php:429
 #, php-format
 msgid "%s : l'adresse n'est pas une adresse web valide (https://…), elle a été retirée."
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:355
-#: resources/views/admin/help/footer.twig:20
+#: src/Features/Footer/FooterSettings.php:450
+#: src/Features/Footer/FooterSettings.php:510
+#: resources/views/admin/help/footer.twig:22
 msgid "Logos de réassurance et certifications"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:356
+#: src/Features/Footer/FooterSettings.php:451
+#: src/Features/Footer/FooterSettings.php:548
+#: resources/views/admin/help/footer.twig:48
+#: resources/views/partials/footer/contact.twig:19
+msgid "Nous trouver"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:452
+#: src/Features/Footer/FooterSettings.php:654
+#: resources/views/admin/help/footer.twig:70
+#: resources/views/partials/footer/bottom.twig:13
+msgid "Réseaux sociaux"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:453
+#: src/Features/Footer/FooterSettings.php:678
+#: resources/views/admin/help/footer.twig:89
+msgid "Copyright"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:481
+msgid "Sections du pied de page"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:511
 msgid "Logos affichés en tête du pied de page, dans cet ordre. Le texte alternatif de chaque image, saisi dans la médiathèque, sert d'intitulé au logo : par exemple « Qualiopi, processus certifié »."
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:361
+#: src/Features/Footer/FooterSettings.php:516
 msgid "Logo"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:361
-#: src/Features/Footer/FooterSettings.php:511
+#: src/Features/Footer/FooterSettings.php:516
+#: src/Features/Footer/FooterSettings.php:780
 #: blocks/page-hero/index.js:269
 msgid "Lien (facultatif)"
 msgstr ""
 
 #. translators: %d : nouvelle position de la certification.
-#: src/Features/Footer/FooterSettings.php:363
+#: src/Features/Footer/FooterSettings.php:518
 #, php-format
 msgid "Certification déplacée en position %d."
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:364
+#: src/Features/Footer/FooterSettings.php:519
 msgid "Certification supprimée."
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:380
+#: src/Features/Footer/FooterSettings.php:535
 msgid "Ajouter une certification"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:384
-#: resources/views/admin/help/footer.twig:46
-#: resources/views/partials/footer/bottom.twig:13
-msgid "Réseaux sociaux"
+#: src/Features/Footer/FooterSettings.php:549
+msgid "Coordonnées affichées sous les logos, en trois colonnes : adresse, téléphone, horaires d'accueil. Une colonne sans contenu n'est pas affichée."
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:385
-msgid "Pastilles affichées en bas du pied de page, dans cet ordre. Adresse complète de chaque page (https://…) : un réseau sans adresse, ou désactivé, n'est pas affiché."
-msgstr ""
-
-#: src/Features/Footer/FooterSettings.php:390
-msgid "Réseau"
-msgstr ""
-
-#: src/Features/Footer/FooterSettings.php:390
-#: src/Features/Footer/FooterSettings.php:551
+#: src/Features/Footer/FooterSettings.php:556
+#: src/Features/Footer/FooterSettings.php:660
+#: src/Features/Footer/FooterSettings.php:820
 #: src/Features/Navigation/MegaMenuFields.php:108
 #: blocks/pickup-point/index.js:79
+#: resources/views/partials/footer/contact.twig:23
 msgid "Adresse"
 msgstr ""
 
+#: src/Features/Footer/FooterSettings.php:562
+msgid "Code postal et ville"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:565
+msgid "Le bouton « Itinéraire » ouvre Google Maps sur l'adresse et la ville saisies."
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:569
+msgid "Accès"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:572
+msgid "Facultatif. Par exemple : « À 15 min de Dreux · Parking gratuit »."
+msgstr ""
+
+#. translators: %d : numéro de l'e-mail (1 ou 2).
+#: src/Features/Footer/FooterSettings.php:592
+#, php-format
+msgid "E-mail %d"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:594
+#: src/Features/Navigation/HeaderSettings.php:268
+#: src/Features/Navigation/MegaMenuFields.php:107
+#: blocks/formula-card/index.js:174
+#: blocks/image-text-icon/index.js:148
+#: blocks/page-hero-facts/index.js:73
+#: blocks/training-overview-facts/index.js:86
+msgid "Libellé"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:598
+msgid "Adresse e-mail (vide : non affichée)"
+msgstr ""
+
+#. translators: %s : libellé par défaut de l'e-mail (« Auto-école »).
+#: src/Features/Footer/FooterSettings.php:603
+#, php-format
+msgid "Facultatif : si aucun libellé n'est saisi, « %s » est affiché."
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:610
+#: resources/views/partials/footer/contact.twig:80
+msgid "Horaires d'accueil"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:611
+msgid "Un créneau par jour, à l'heure du site. Les jours consécutifs aux mêmes horaires sont regroupés à l'affichage (« Lundi – vendredi »), et le badge « Ouvert · ferme à … » est calculé à partir de ces horaires. Un jour sans horaire est affiché « Fermé »."
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:615
+msgid "Jour"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:617
+msgid "Ouverture"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:618
+msgid "Fermeture"
+msgstr ""
+
+#. translators: %s : jour de la semaine (« lundi »).
+#: src/Features/Footer/FooterSettings.php:633
+#, php-format
+msgid "Fermé le %s"
+msgstr ""
+
+#. translators: %s : jour de la semaine (« lundi »).
+#: src/Features/Footer/FooterSettings.php:637
+#, php-format
+msgid "Ouverture le %s"
+msgstr ""
+
+#. translators: %s : jour de la semaine (« lundi »).
+#: src/Features/Footer/FooterSettings.php:642
+#, php-format
+msgid "Fermeture le %s"
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:655
+msgid "Pastilles affichées en bas du pied de page, dans cet ordre. Adresse complète de chaque page (https://…) : un réseau sans adresse, ou désactivé, n'est pas affiché."
+msgstr ""
+
+#: src/Features/Footer/FooterSettings.php:660
+msgid "Réseau"
+msgstr ""
+
 #. translators: %d : nouvelle position du réseau social.
-#: src/Features/Footer/FooterSettings.php:392
+#: src/Features/Footer/FooterSettings.php:662
 #, php-format
 msgid "Réseau déplacé en position %d."
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:406
-#: resources/views/admin/help/footer.twig:65
-msgid "Copyright"
-msgstr ""
-
-#: src/Features/Footer/FooterSettings.php:414
+#: src/Features/Footer/FooterSettings.php:686
 msgid "Affiché après « © » et l'année en cours, mise à jour automatiquement. Facultatif : le texte grisé s'affiche si le champ est vide."
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:437
+#: src/Features/Footer/FooterSettings.php:706
 msgctxt "position dans la liste"
 msgid "N°"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:446
-#: src/Features/Footer/FooterSettings.php:577
+#: src/Features/Footer/FooterSettings.php:715
+#: src/Features/Footer/FooterSettings.php:846
 msgid "Activer"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:447
-#: src/Features/Footer/FooterSettings.php:520
+#: src/Features/Footer/FooterSettings.php:716
+#: src/Features/Footer/FooterSettings.php:789
 #: blocks/reassurance-item/index.js:227
 #: blocks/_shared/image-field.js:107
 msgid "Supprimer"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:476
+#: src/Features/Footer/FooterSettings.php:745
 msgid "Certification"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:485
+#: src/Features/Footer/FooterSettings.php:754
 msgid "Aucune image"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:496
+#: src/Features/Footer/FooterSettings.php:765
 #: blocks/reassurance-item/index.js:223
 msgid "Choisir"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:503
+#: src/Features/Footer/FooterSettings.php:772
 msgid "Sans texte alternatif :"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:505
+#: src/Features/Footer/FooterSettings.php:774
 msgid "le renseigner"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:594
+#: src/Features/Footer/FooterSettings.php:863
 msgid "Glisser pour déplacer, ou cliquer"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:595
+#: src/Features/Footer/FooterSettings.php:864
 msgid "Déplacer"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:599
+#: src/Features/Footer/FooterSettings.php:868
 msgid "Monter"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:600
+#: src/Features/Footer/FooterSettings.php:869
 msgid "Descendre"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:601
+#: src/Features/Footer/FooterSettings.php:870
 msgid "Mettre en premier"
 msgstr ""
 
-#: src/Features/Footer/FooterSettings.php:602
+#: src/Features/Footer/FooterSettings.php:871
 msgid "Mettre en dernier"
 msgstr ""
 
@@ -1031,15 +1249,6 @@ msgstr ""
 
 #: src/Features/Navigation/HeaderSettings.php:259
 msgid "Page publiée qui contient le formulaire de rappel : tapez quelques lettres de son titre, puis choisissez-la dans la liste. Videz le champ pour ne plus afficher le bouton."
-msgstr ""
-
-#: src/Features/Navigation/HeaderSettings.php:268
-#: src/Features/Navigation/MegaMenuFields.php:107
-#: blocks/formula-card/index.js:174
-#: blocks/image-text-icon/index.js:148
-#: blocks/page-hero-facts/index.js:73
-#: blocks/training-overview-facts/index.js:86
-msgid "Libellé"
 msgstr ""
 
 #: src/Features/Navigation/HeaderSettings.php:268
@@ -4253,7 +4462,7 @@ msgid "La case « Activation » n'est pas cochée : l'offre n'est pas affichée,
 msgstr ""
 
 #: resources/views/admin/help/current-offer.twig:87
-#: resources/views/admin/help/footer.twig:92
+#: resources/views/admin/help/footer.twig:116
 msgid "En cas de problème"
 msgstr ""
 
@@ -4270,7 +4479,7 @@ msgid "Que contient le pied de page ?"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:7
-msgid "Le pied de page s'affiche en bas de toutes les pages du site. Il se compose de quatre parties :"
+msgid "Le pied de page s'affiche en bas de toutes les pages du site, sur fond bleu pétrole. Il se compose de cinq parties :"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:9
@@ -4282,191 +4491,243 @@ msgid "(Qualiopi, label…), dans une carte blanche en haut ;"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:10
-msgid "les colonnes de liens"
+msgid "« Nous trouver »"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:10
-msgid "sur fond orange, chacune avec son titre ;"
+msgid "en trois colonnes : adresse, téléphone et e-mails, horaires d'accueil ;"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:11
+msgid "les colonnes de liens"
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:11
+msgid "chacune avec son titre ;"
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:12
 msgid "les réseaux sociaux"
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:11
+#: resources/views/admin/help/footer.twig:12
 msgid "sous forme de pastilles ;"
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:12
+#: resources/views/admin/help/footer.twig:13
 msgid "la barre du bas"
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:12
+#: resources/views/admin/help/footer.twig:13
 msgid "avec le copyright et les liens légaux (mentions légales, confidentialité…)."
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:15
-msgid "Les logos, les réseaux sociaux et le copyright se règlent dans l'écran « Pied de page », sous Apparence."
+#: resources/views/admin/help/footer.twig:16
+msgid "Les logos, « Nous trouver », les réseaux sociaux et le copyright se règlent dans l'écran « Pied de page », sous Apparence, un onglet chacun."
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:16
+#: resources/views/admin/help/footer.twig:17
 msgid "Ouvrir l'écran du pied de page"
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:18
+#: resources/views/admin/help/footer.twig:19
 msgid "Après chaque modification, cliquez sur « Enregistrer les modifications » : le message « Réglages enregistrés. » confirme l'enregistrement, et le changement est visible aussitôt sur tout le site."
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:23
-msgid "Préparez le logo dans la médiathèque"
-msgstr ""
-
-#: resources/views/admin/help/footer.twig:24
-msgid "(SVG, PNG ou JPEG) et renseignez son « Texte alternatif » : c'est ce que lisent les personnes malvoyantes à la place du logo. Par exemple : « Qualiopi, processus certifié »."
+#: resources/views/admin/help/footer.twig:20
+msgid "Chaque onglet s'enregistre séparément : enregistrez avant de passer à l'onglet suivant, sinon les modifications de l'onglet quitté sont perdues. Les autres onglets ne sont jamais modifiés par l'enregistrement."
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:25
+msgid "Préparez le logo dans la médiathèque"
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:26
+msgid "(SVG, PNG ou JPEG) et renseignez son « Texte alternatif » : c'est ce que lisent les personnes malvoyantes à la place du logo. Par exemple : « Qualiopi, processus certifié »."
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:27
 msgid "Ouvrir la médiathèque"
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:28
+#: resources/views/admin/help/footer.twig:30
 msgid "Cliquez sur « Ajouter une certification »"
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:29
+#: resources/views/admin/help/footer.twig:31
 msgid "puis sur « Choisir » pour sélectionner le logo."
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:32
+#: resources/views/admin/help/footer.twig:34
 msgid "Facultatif : ajoutez un lien"
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:33
+#: resources/views/admin/help/footer.twig:35
 msgid "vers le site de l'organisme ou le certificat, adresse complète commençant par https://."
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:36
+#: resources/views/admin/help/footer.twig:38
 msgid "Vérifiez « Activer »"
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:37
+#: resources/views/admin/help/footer.twig:39
 msgid "puis enregistrez."
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:41
+#: resources/views/admin/help/footer.twig:43
 msgid "Un logo sans texte alternatif est signalé dans l'écran par « Sans texte alternatif : le renseigner ». Le lien ouvre l'image dans la médiathèque."
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:42
+#: resources/views/admin/help/footer.twig:44
 msgid "Pour masquer un logo un temps sans le perdre, passez « Activer » sur « Non ». Pour le retirer définitivement, cliquez sur « Supprimer »."
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:43
+#: resources/views/admin/help/footer.twig:45
 msgid "Pour remplacer un logo, cliquez sur « Changer » : le lien est conservé."
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:48
-msgid "Réseaux proposés :"
-msgstr ""
-
 #: resources/views/admin/help/footer.twig:49
-msgid "La liste est fixe : on ne peut ni ajouter ni supprimer de réseau. Il suffit de laisser vide, ou de désactiver, ceux qui ne servent pas."
-msgstr ""
-
-#: resources/views/admin/help/footer.twig:52
-msgid "Collez l'adresse complète de la page (https://…), copiée depuis la barre d'adresse du navigateur."
+msgid "Les coordonnées du centre, affichées sous les logos. Une colonne sans contenu n'est pas affichée ; si tout est vide, la partie entière disparaît."
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:53
-msgid "Une pastille n'est affichée que si le réseau a une adresse et que « Activer » est sur « Oui »."
+msgid "la rue, puis le code postal et la ville, et un court texte d'accès facultatif (parking, navettes…). Le bouton « Itinéraire » ouvre Google Maps sur cette adresse, dans un nouvel onglet : vérifiez-la en cliquant dessus sur le site."
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:56
-msgid "Changer l'ordre d'affichage"
+msgid "Téléphone :"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:57
-msgid "Logos et réseaux s'affichent sur le site dans l'ordre des lignes de l'écran. Pour déplacer une ligne, utilisez sa poignée « ≡ », à gauche :"
-msgstr ""
-
-#: resources/views/admin/help/footer.twig:59
-msgid "à la souris :"
-msgstr ""
-
-#: resources/views/admin/help/footer.twig:59
-msgid "glissez-la vers le haut ou le bas ;"
+msgid "le numéro tel qu'il doit s'afficher (par exemple « 02 37 42 42 69 »). Sur mobile, il devient un bouton « Appeler le … »."
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:60
-msgid "en cliquant :"
-msgstr ""
-
-#: resources/views/admin/help/footer.twig:60
-msgid "un menu propose Monter, Descendre, Mettre en premier ou Mettre en dernier ;"
+msgid "E-mails :"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:61
-msgid "au clavier :"
+msgid "deux adresses, chacune avec son libellé. Un libellé laissé vide affiche « Auto-école » ou « Entreprises » ; une adresse laissée vide n'est pas affichée."
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:61
-msgid "placez-vous sur la poignée avec Tab, puis utilisez les flèches ↑ et ↓."
+#: resources/views/admin/help/footer.twig:64
+msgid "Horaires d'accueil :"
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:63
-msgid "Le nouvel ordre n'est pris en compte qu'après l'enregistrement."
-msgstr ""
-
-#: resources/views/admin/help/footer.twig:66
-msgid "Le copyright commence toujours par « © » et l'année en cours, mise à jour automatiquement chaque 1er janvier. Le champ « Texte » donne la suite. Laissé vide, il affiche « Groupe Couturier · Sainte-Gemme-Moronval (28) »."
+#: resources/views/admin/help/footer.twig:65
+msgid "une heure d'ouverture et une heure de fermeture par jour, ou la case « Fermé ». Les jours qui se suivent avec les mêmes horaires sont regroupés automatiquement (« Lundi – vendredi », « Lundi et mardi »)."
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:68
-msgid "Colonnes de liens et liens légaux"
-msgstr ""
-
-#: resources/views/admin/help/footer.twig:70
-msgid "Ces liens sont des menus WordPress, gérés dans"
+msgid "Un badge à côté des horaires indique en direct si l'accueil est ouvert (« Ouvert · ferme à 18 h ») ou quand il ouvrira (« Fermé · ouvre demain à 8 h »). Il est calculé à partir des horaires saisis : il n'y a rien à mettre à jour. Les jours fériés et les fermetures exceptionnelles ne sont pas connus du site."
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:72
-#: resources/views/admin/help/footer.twig:74
-msgid "Apparence › Menus"
+msgid "Réseaux proposés :"
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:73
+msgid "La liste est fixe : on ne peut ni ajouter ni supprimer de réseau. Il suffit de laisser vide, ou de désactiver, ceux qui ne servent pas."
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:76
-msgid "réservés aux administrateurs :"
+msgid "Collez l'adresse complète de la page (https://…), copiée depuis la barre d'adresse du navigateur."
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:77
+msgid "Une pastille n'est affichée que si le réseau a une adresse et que « Activer » est sur « Oui »."
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:80
-msgid "« Menu pied de page » :"
+msgid "Changer l'ordre d'affichage"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:81
-msgid "chaque élément de premier niveau est une colonne, et son libellé en est le titre ; les éléments placés en dessous, en retrait, sont les liens de la colonne. Un titre qui ne doit mener nulle part est un lien personnalisé dont l'adresse est « # »."
+msgid "Logos et réseaux s'affichent sur le site dans l'ordre des lignes de l'écran. Pour déplacer une ligne, utilisez sa poignée « ≡ », à gauche :"
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:83
+msgid "à la souris :"
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:83
+msgid "glissez-la vers le haut ou le bas ;"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:84
-msgid "« Liens légaux du pied de page » :"
+msgid "en cliquant :"
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:84
+msgid "un menu propose Monter, Descendre, Mettre en premier ou Mettre en dernier ;"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:85
-msgid "les liens de la barre du bas, à côté du copyright."
+msgid "au clavier :"
 msgstr ""
 
-#: resources/views/admin/help/footer.twig:89
-msgid "Pour modifier ces liens, adressez-vous à un administrateur du site."
+#: resources/views/admin/help/footer.twig:85
+msgid "placez-vous sur la poignée avec Tab, puis utilisez les flèches ↑ et ↓."
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:87
+msgid "Le nouvel ordre n'est pris en compte qu'après l'enregistrement."
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:90
+msgid "Le copyright commence toujours par « © » et l'année en cours, mise à jour automatiquement chaque 1er janvier. Le champ « Texte » donne la suite. Laissé vide, il affiche « Groupe Couturier · Sainte-Gemme-Moronval (28) »."
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:92
+msgid "Colonnes de liens et liens légaux"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:94
-msgid "Une adresse qui ne commence pas par http:// ou https:// est retirée à l'enregistrement : un message indique la ligne en cause. Corrigez-la et enregistrez à nouveau."
-msgstr ""
-
-#: resources/views/admin/help/footer.twig:95
-msgid "Une certification ajoutée sans image est ignorée à l'enregistrement."
+msgid "Ces liens sont des menus WordPress, gérés dans"
 msgstr ""
 
 #: resources/views/admin/help/footer.twig:96
+#: resources/views/admin/help/footer.twig:98
+msgid "Apparence › Menus"
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:100
+msgid "réservés aux administrateurs :"
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:104
+msgid "« Menu pied de page » :"
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:105
+msgid "chaque élément de premier niveau est une colonne, et son libellé en est le titre ; les éléments placés en dessous, en retrait, sont les liens de la colonne. Un titre qui ne doit mener nulle part est un lien personnalisé dont l'adresse est « # »."
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:108
+msgid "« Liens légaux du pied de page » :"
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:109
+msgid "les liens de la barre du bas, à côté du copyright."
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:113
+msgid "Pour modifier ces liens, adressez-vous à un administrateur du site."
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:118
+msgid "Une adresse qui ne commence pas par http:// ou https:// est retirée à l'enregistrement : un message indique la ligne en cause. Corrigez-la et enregistrez à nouveau."
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:119
+msgid "Une certification ajoutée sans image est ignorée à l'enregistrement."
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:120
+msgid "Une adresse e-mail non valide est retirée à l'enregistrement. Un jour dont l'heure de fermeture n'est pas après l'heure d'ouverture est enregistré « Fermé » : un message indique le jour en cause."
+msgstr ""
+
+#: resources/views/admin/help/footer.twig:121
 msgid "Un logo n'apparaît pas sur le site ? Vérifiez que « Activer » est sur « Oui » et que l'image est toujours dans la médiathèque."
 msgstr ""
 
@@ -5149,6 +5410,44 @@ msgstr ""
 
 #: resources/views/partials/footer/certifications.twig:11
 msgid "Nos certifications"
+msgstr ""
+
+#. translators: %s : adresse du centre.
+#: resources/views/partials/footer/contact.twig:37
+#, php-format
+msgid "vers %s (nouvel onglet)"
+msgstr ""
+
+#: resources/views/partials/footer/contact.twig:39
+msgid "Itinéraire"
+msgstr ""
+
+#: resources/views/partials/footer/contact.twig:55
+msgid "Appeler le"
+msgstr ""
+
+#. translators: %s : heure de fermeture (« 18 h »).
+#: resources/views/partials/footer/contact.twig:86
+#, php-format
+msgid "Ouvert · ferme à %s"
+msgstr ""
+
+#. translators: %s : heure d'ouverture (« 8 h »).
+#: resources/views/partials/footer/contact.twig:88
+#, php-format
+msgid "Fermé · ouvre à %s"
+msgstr ""
+
+#. translators: %s : heure d'ouverture (« 8 h »).
+#: resources/views/partials/footer/contact.twig:90
+#, php-format
+msgid "Fermé · ouvre demain à %s"
+msgstr ""
+
+#. translators: %1$s : jour (« lundi »), %2$s : heure d'ouverture (« 8 h »).
+#: resources/views/partials/footer/contact.twig:92
+#, php-format
+msgid "Fermé · ouvre %1$s à %2$s"
 msgstr ""
 
 #: resources/views/partials/header.twig:29

@@ -564,7 +564,7 @@ complet), pour leur seule data-api, déléguée au document — aucun code d'ini
 `collapse` (accordéon du bloc FAQ), avec le module SCSS `transitions` (`.collapse` /
 `.collapsing`, transition coupée sous `prefers-reduced-motion`) dans `_bootstrap-layout.scss`.
 
-Modules du thème : `megaMenu.js`, `mobileMenu.js`, `scrollHeader.js` (header, cf. *Header et méga menu*), `photo-cards.js` (flèches du bloc Cartes photo, desktop seulement), `collapsible-text.js` (repli du bloc Texte repliable, desktop seulement). Il
+Modules du thème : `megaMenu.js`, `mobileMenu.js`, `scrollHeader.js` (header, cf. *Header et méga menu*), `footer-status.js` (badge d'ouverture du pied de page, cf. *Pied de page*), `photo-cards.js` (flèches du bloc Cartes photo, desktop seulement), `collapsible-text.js` (repli du bloc Texte repliable, desktop seulement). Il
 n'utilise pas Collapse de Bootstrap, dont le bouton doit être rendu par le serveur avec la data-api
 et qui ne se limite pas à un point de rupture : il anime lui-même `max-height`.
 `read-more.js` (module, sans effet seul) : repli « … Plus » / « Moins » d'un texte, partagé par
@@ -995,16 +995,48 @@ menu mobile, en `position: fixed`, se placeraient par rapport au header.
 
 ## Pied de page
 
-Gabarit `resources/views/partials/footer.twig`, découpé en `partials/footer/` (`certifications`, `nav`,
-`bottom`, `link` — lien de menu avec `aria-current` et nouvel onglet annoncé), styles
-`resources/scss/partials/_footer.scss`. Fond orange (`surface-footer`) en pseudo-élément, décalé
-sous le haut de la carte blanche des certifications, qui chevauche ainsi son bord.
+Gabarit `resources/views/partials/footer.twig`, découpé en `partials/footer/` (`certifications`,
+`contact`, `nav`, `bottom`, `link` — lien de menu avec `aria-current` et nouvel onglet annoncé), styles
+`resources/scss/partials/_footer.scss`. Maquette v2 (Figma desktop `1745:2904`, mobile `1745:2957`) :
+fond pétrole en pseudo-élément, décalé sous le haut de la carte blanche des certifications, qui
+chevauche ainsi son bord. Deux pétroles : `surface-footer` (700) et `surface-footer-raised` (500,
+plus clair). Mobile : tout le pied de page en 700, « Nous trouver » en carte 500. Desktop (`lg`) :
+bandeau du haut en 500 (logos et « Nous trouver »), menus et barre du bas sur une bande en 700.
+Textes blancs (`text-on-footer`, 9,25 et 11,6:1), intitulés de « Nous trouver » en pêche/100.
+
+- **« Nous trouver »** (`partials/footer/contact.twig`, `section` avec `h2` masqué, `h3` par colonne ;
+  colonne vide non rendue, section absente si tout est vide) :
+  - **Adresse** : rue, code postal et ville, texte d'accès, bouton « Itinéraire » vers
+    `Footer::directions_url()` (itinéraire Google Maps, sans clé d'API, nouvel onglet annoncé,
+    intitulé complété par l'adresse en `visually-hidden`) ;
+  - **Téléphone** : un seul lien `tel:` (`Contacts\Contact::tel_href()`, format international) —
+    bouton « Appeler le … » en mobile, numéro en 26 px en desktop (« Appeler le » en
+    `visually-hidden`, toujours lu) ; puis deux e-mails fixes en `<dl>` (libellé vide → « Auto-école »
+    / « Entreprises », `Footer::default_email_labels()` ; adresse vide → non affichée) ;
+  - **Horaires d'accueil** : un créneau par jour (`{ open, close }` en `HH:MM`, `null` = fermé),
+    regroupés par `Footer::hours_rows()` (jours consécutifs identiques : « Lundi – vendredi » à partir
+    de trois jours, « Lundi et mardi » pour deux ; libellé abrégé en mobile pour plusieurs jours
+    seulement, « Lun. – ven. », l'entier restant lu, l'abrégé en `aria-hidden`) ; `<dl>`.
+  - **Badge d'ouverture** (« Ouvert · ferme à 18 h », « Fermé · ouvre à 8 h », « … ouvre demain à … »,
+    « … ouvre lundi à … ») : calculé **dans le navigateur** par `resources/js/footer-status.js`, à
+    l'heure du site (`data-timezone`, `Intl.DateTimeFormat`), depuis `Footer::schedule()` (minutes et
+    heures déjà mises en forme) et les textes traduits en `data-*` — le cache de page figerait un
+    calcul PHP. Rendu `hidden` : masqué sans JS ou sans jour ouvert ; pas de région `aria-live`.
+    Ni jours fériés ni fermetures exceptionnelles.
+  - Ordre du HTML = ordre desktop (Adresse, Téléphone, Horaires) ; en mobile, `order` remonte
+    Téléphone en tête comme la maquette (conforme : colonnes indépendantes, WCAG 1.3.2 / 2.4.3).
+  - Icônes `images/icons/directions.svg` et `phone.svg` (Figma, en trait) en masque `currentColor`.
 
 - **Menus** (Apparence › Menus) : emplacement `footer`, **à deux niveaux** — chaque élément de
   premier niveau est une colonne (titre en `<h2>`, cliquable sauf lien personnalisé `#`), ses
   sous-éléments en sont les liens ; emplacement `legal` pour les liens de la barre du bas.
 - **Écran Apparence › « Pied de page »** (feature `Footer\FooterSettings`, capacité `edit_others_pages`, Settings
-  API comme l'offre du moment), option autoloadée `couturier_footer` (lecture : `Footer\Footer`) :
+  API comme l'offre du moment), option autoloadée `couturier_footer` (lecture : `Footer\Footer`).
+  **Un onglet par section** (Logos de réassurance et certifications · Nous trouver · Réseaux sociaux ·
+  Copyright ; liens `&tab={slug}` en `nav-tab-wrapper`, comme la page d'aide, sans JS). Chaque onglet
+  ne poste que sa section, nommée par le champ caché `couturier_footer[_section]` : `sanitize()` repart
+  de `Footer::settings()` et ne remplace que celle-là (sans `_section` reconnue, toutes sont lues) ;
+  le retour d'`options.php` se fait sur l'onglet d'origine (`_wp_http_referer`). Sections :
   - certifications : image de la médiathèque (SVG compris), lien facultatif et interrupteur
     « Activer » (une certification désactivée reste dans la liste mais n'est pas affichée), dans
     l'ordre d'affichage ; déplacement par une poignée « ≡ » (glisser-déposer jQuery UI Sortable comme Nested Pages, flèches
@@ -1022,6 +1054,10 @@ sous le haut de la carte blanche des certifications, qui chevauche ainsi son bor
     pastilles rendues par `partials/footer/bottom.twig`, icônes SVG en ligne
     (`source()`) depuis `resources/views/partials/footer/icons/{réseau}.svg`, en `currentColor` —
     dans les vues et non `resources/images/`, que le déploiement n'envoie pas ;
+  - « Nous trouver » (clé `contact`) : rue, code postal et ville, accès, téléphone, deux e-mails
+    (libellé + adresse, `is_email`), horaires des sept jours (case « Fermé », heures en
+    `type="time"`) ; une fermeture qui n'est pas après l'ouverture enregistre le jour fermé, avec une
+    erreur qui nomme le jour, comme un e-mail invalide (retiré) ;
   - copyright : texte après « © année », « Groupe Couturier · Sainte-Gemme-Moronval (28) » par défaut ;
   - adresses : http(s) seulement ; une adresse invalide est retirée et signalée par une erreur qui
     nomme la ligne en cause.
@@ -1035,8 +1071,8 @@ sous le haut de la carte blanche des certifications, qui chevauche ainsi son bor
   Nested Pages est active (option `nestedpages_admin`, par rôle), vérifier qu'elle ne masque pas
   « Apparence » pour les éditeurs.
 
-> ⚠️ **Accessibilité** : titres de colonne en blanc sur l'orange (2,8:1, sous l'AA), choix du
-> client, validation reportée (cf. `_brand.scss`). Liens et barre du bas en pétrole 900 (5,8:1).
+> Pastilles sociales en blanc à 14 % (`color-mix`), icônes pétrole/100 (maquette) ; 40 px au lieu des
+> 35 × 38 de la maquette (cibles, WCAG 2.5.8).
 
 ## Page d'aide
 
