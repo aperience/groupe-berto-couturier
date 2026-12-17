@@ -4,7 +4,8 @@
  *
  * - le pictogramme (`iconId`) est un SVG (ou PNG) de la médiathèque, utilisé en
  *   **masque CSS** : il est peint en pétrole (`currentColor`) quelles que soient
- *   les couleurs du fichier ;
+ *   les couleurs du fichier ; `alt` de la médiathèque au front (`role="img"`,
+ *   vide à défaut : décoratif) ;
  * - le libellé est un attribut (`source: html`), écrit par `save()` : compté par
  *   le compteur de mots ;
  * - le lien (`link`) est la valeur du `LinkControl` natif (contenu cherché ou URL
@@ -95,7 +96,7 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 			<InspectorControls>
 				<PanelBody title={ __( 'Pictogramme', 'couturier' ) }>
 					<p className="wp-block-couturier-image-text-icon__help">
-						{ __( 'Le pictogramme est décoratif : son texte alternatif dans la médiathèque n\'est pas utilisé, c\'est le libellé qui est lu par les lecteurs d\'écran.', 'couturier' ) }
+						{ __( 'Le texte alternatif du pictogramme est repris de la médiathèque et lu avant le libellé : laissez-le vide (pictogramme décoratif) s\'il répète le libellé.', 'couturier' ) }
 					</p>
 				</PanelBody>
 			</InspectorControls>

@@ -2,8 +2,8 @@
 /**
  * Rendu d'un atout du bloc « Réassurance » (`couturier/reassurance-item`).
  *
- * `<li>` : pastille du pictogramme (masque CSS peint en `currentColor`,
- * décoratif), puis le contenu enregistré dans `__body` — titre
+ * `<li>` : pastille du pictogramme (masque CSS peint en `currentColor` ; `alt` de
+ * la médiathèque en `role="img"`, vide à défaut : décoratif), puis le contenu enregistré dans `__body` — titre
  * (`core/heading`, `<h3>`) et texte (`p.wp-block-couturier-reassurance-item__text`).
  *
  * Avec un lien, le texte du titre est placé dans un `<a>` dont le `::after`
@@ -72,14 +72,18 @@ if ( $couturier_item_href ) {
 }
 
 // ─── Pictogramme ──────────────────────────────────────────────────────────────
-$couturier_item_icon = empty( $attributes['iconId'] ) ? false : wp_get_attachment_url( (int) $attributes['iconId'] );
+// Masque CSS (pas d'`<img>` lisible) : l'élément peint porte l'`alt` de la
+// médiathèque, ou est masqué s'il est vide (décoratif).
+$couturier_item_icon     = empty( $attributes['iconId'] ) ? false : wp_get_attachment_url( (int) $attributes['iconId'] );
+$couturier_item_icon_alt = $couturier_item_icon ? trim( (string) get_post_meta( (int) $attributes['iconId'], '_wp_attachment_image_alt', true ) ) : '';
 
 printf(
     '<li %s>%s<div class="wp-block-couturier-reassurance-item__body">%s</div></li>',
     get_block_wrapper_attributes( [ 'class' => $couturier_item_href ? 'has-link' : '' ] ), // phpcs:ignore WordPress.Security.EscapeOutput -- échappé par WordPress.
     $couturier_item_icon
         ? sprintf(
-            '<span class="wp-block-couturier-reassurance-item__badge" aria-hidden="true"><span class="wp-block-couturier-reassurance-item__icon" style="%s"></span></span>',
+            '<span class="wp-block-couturier-reassurance-item__badge"><span class="wp-block-couturier-reassurance-item__icon" %s style="%s"></span></span>',
+            '' === $couturier_item_icon_alt ? 'aria-hidden="true"' : 'role="img" aria-label="' . esc_attr( $couturier_item_icon_alt ) . '"',
             esc_attr( '--icon: url("' . esc_url( $couturier_item_icon ) . '")' )
         )
         : '',

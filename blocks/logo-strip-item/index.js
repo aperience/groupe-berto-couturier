@@ -2,8 +2,9 @@
  * Logo du bloc « Logos partenaires » (`couturier/logo-strip-item`) : image
  * facultative, légende et lien facultatif.
  *
- * - l'image (`imageId`, `ImageField`) est décorative : la légende nomme le
- *   logo (et le lien) ; sans image, un cercle coloré la remplace ;
+ * - l'image (`imageId`, `ImageField`) reprend l'`alt` de la médiathèque, vide à
+ *   défaut (la légende nomme déjà le logo et le lien) ; sans image, un cercle
+ *   coloré la remplace ;
  * - la légende est un attribut (`source: html`), écrite par `save()` : comptée
  *   par le compteur de mots ;
  * - le lien (`link`) est la valeur du `LinkControl` natif (contenu cherché ou URL

@@ -2,7 +2,7 @@
 /**
  * Rendu d'un logo du bloc « Logos partenaires » (`couturier/logo-strip-item`).
  *
- * `<li>` : logo (image décorative, `alt=""` : la légende le nomme) ou, à
+ * `<li>` : logo (`alt` de la médiathèque, vide à défaut : la légende le nomme) ou, à
  * défaut, cercle coloré, puis légende ; dans un lien si le logo en a un. L'URL
  * d'un contenu est recalculée à partir de son ID (cf. `image-text-icon`).
  * Nouvel onglet annoncé en texte masqué. Sans légende : rien n'est rendu.
@@ -50,7 +50,6 @@ $couturier_logo_image = empty( $attributes['imageId'] ) ? '' : wp_get_attachment
     false,
     [
         'class'    => 'wp-block-couturier-logo-strip-item__image',
-        'alt'      => '',
         'loading'  => 'lazy',
         'decoding' => 'async',
     ]

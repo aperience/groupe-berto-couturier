@@ -4,7 +4,8 @@
  # Paramètres : `article` (Timber\Post), `featured` (grande carte horizontale).
  #
  # Toute la carte est cliquable par un seul lien, celui du titre (étendu par
- # `::after`). Vignette décorative (`alt=""`) : le titre nomme le lien.
+ # `::after`). Vignette hors du lien, `alt` de la médiathèque (vide à défaut :
+ # image décorative) ; le titre nomme le lien.
  #}
 {% set category = article.category %}
 {% set minutes = article.post_content|reading_time %}
@@ -14,7 +15,6 @@
         {% if article.thumbnail %}
             {{ function('get_the_post_thumbnail', article.id, 'medium_large', {
                 class: 'post-card__image',
-                alt: '',
                 sizes: featured ? '(min-width: 992px) 560px, 100vw' : '(min-width: 992px) 362px, (min-width: 768px) 50vw, 100vw',
                 loading: featured ? 'eager' : 'lazy',
             })|raw }}

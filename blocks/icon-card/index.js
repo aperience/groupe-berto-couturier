@@ -4,7 +4,8 @@
  *
  * - le pictogramme (`iconId`) est un SVG (ou PNG) de la médiathèque, utilisé en
  *   **masque CSS** dans une pastille : il est peint en pétrole quelles que soient
- *   les couleurs du fichier, et reste décoratif ;
+ *   les couleurs du fichier ; `alt` de la médiathèque au front (`role="img"` sur le
+ *   masque, vide à défaut : décoratif) ;
  * - le titre est un `core/heading` imbriqué, toujours un `<h3>` : seul bloc que
  *   lit le panneau Structure. Verrouillé, sans format ;
  * - le texte est un attribut (`text`), écrit après le titre dans le HTML
@@ -56,6 +57,7 @@ import {
 	useNonBreakingPunctuation,
 } from '../_shared/locked-content.js';
 import { BackgroundPanel, useBackground } from '../_shared/backgrounds.js';
+import { ImageInfoPanel } from '../_shared/image-field.js';
 import metadata from './block.json';
 import { exampleIconUrl } from './example-icons.js';
 import { LEVEL, TITLE } from './title.js';
@@ -88,7 +90,7 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 	const offsetHeight = attributes.offsetHeight ?? OFFSET_HEIGHT_MAX;
 	const background = useBackground( metadata, attributes.background );
 
-	const { blocks, isEditing, isCardEditing, iconUrl, iconMime } = useSelect(
+	const { blocks, isEditing, isCardEditing, iconUrl, iconMime, iconMedia } = useSelect(
 		( select ) => {
 			const editor = select( blockEditorStore );
 			const [ rootId ] = editor.getBlockParentsByBlockName( clientId, ROOT, true );
@@ -108,6 +110,7 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 					exampleIconUrl( iconId ) ??
 					( iconId > 0 ? select( coreStore ).getMedia( iconId, { context: 'view' } )?.source_url : undefined ),
 				iconMime: iconId > 0 ? select( coreStore ).getMedia( iconId, { context: 'view' } )?.mime_type : undefined,
+				iconMedia: iconId > 0 ? select( coreStore ).getMedia( iconId, { context: 'view' } ) ?? null : null,
 			};
 		},
 		[ clientId, isSelected, iconId ]
@@ -242,8 +245,8 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 					</ToggleGroupControl>
 					<p>
 						{ isOffset
-							? __( 'Image JPG ou PNG affichée dans ses couleurs, ou SVG peint en bleu pétrole, jusqu\'à 80 px de haut, décalée sur un disque. Elle est décorative : son texte alternatif n\'est pas utilisé.', 'couturier' )
-							: __( 'Un pictogramme SVG est peint en pétrole quelles que soient ses couleurs d\'origine ; une image PNG garde les siennes. Il est décoratif : son texte alternatif n\'est pas utilisé.', 'couturier' ) }
+							? __( 'Image JPG ou PNG affichée dans ses couleurs, ou SVG peint en bleu pétrole, jusqu\'à 80 px de haut, décalée sur un disque. Son texte alternatif est repris de la médiathèque ; laissé vide, elle est considérée comme décorative.', 'couturier' )
+							: __( 'Un pictogramme SVG est peint en pétrole quelles que soient ses couleurs d\'origine ; une image PNG garde les siennes. Son texte alternatif est repris de la médiathèque ; laissé vide, il est considéré comme décoratif.', 'couturier' ) }
 					</p>
 					{ isOffset && (
 						<RangeControl
@@ -266,6 +269,7 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 					) }
 				</PanelBody>
 			</InspectorControls>
+			<ImageInfoPanel media={ iconMedia } isMissing={ false } />
 			{ badge }
 			{ children }
 			<RichText

@@ -5,7 +5,8 @@
  * - le pictogramme (`iconId`) est un SVG (ou PNG) de la médiathèque, utilisé en
  *   **masque CSS** dans une pastille (pêche ou pétrole clair en alternance, par
  *   le CSS) : il est peint en pétrole foncé quelles que soient les couleurs du
- *   fichier, et reste décoratif ;
+ *   fichier ; `alt` de la médiathèque au front (`role="img"`, vide à défaut :
+ *   décoratif) ;
  * - le titre est un `core/heading` imbriqué, toujours un `<h3>` : seul bloc que
  *   lit le panneau Structure. Verrouillé, sans format ;
  * - le texte est un attribut (`text`), écrit après le titre dans le HTML
@@ -215,7 +216,7 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 			<InspectorControls>
 				<PanelBody title={ __( 'Pictogramme', 'couturier' ) }>
 					<p>
-						{ __( 'Le pictogramme est peint en pétrole foncé quelles que soient ses couleurs d\'origine. Il est décoratif : son texte alternatif n\'est pas utilisé. La couleur de la pastille alterne d\'un atout à l\'autre.', 'couturier' ) }
+						{ __( 'Le pictogramme est peint en pétrole foncé quelles que soient ses couleurs d\'origine. Son texte alternatif est repris de la médiathèque ; laissé vide, il est considéré comme décoratif. La couleur de la pastille alterne d\'un atout à l\'autre.', 'couturier' ) }
 					</p>
 					{ picker( ( open ) => (
 						<Flex justify="flex-start" wrap>

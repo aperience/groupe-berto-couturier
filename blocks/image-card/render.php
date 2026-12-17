@@ -2,8 +2,10 @@
 /**
  * Rendu d'une carte du bloc « Cartes illustrées » (`couturier/image-card`).
  *
- * `<li>` : image de fond décorative (`alt` vide, point focal en `--focal`),
- * bulle du pictogramme (masque CSS peint en `currentColor`, décoratif), puis le
+ * `<li>` : image de fond (`alt` de la médiathèque, vide à défaut : image
+ * décorative ; point focal en `--focal`),
+ * bulle du pictogramme (masque CSS peint en `currentColor`, `alt` de la
+ * médiathèque en `role="img"`, vide à défaut : décoratif), puis le
  * contenu enregistré — titre (`core/heading`, `<h3>`) et texte
  * (`p.wp-block-couturier-image-card__text`).
  *
@@ -42,7 +44,6 @@ $couturier_card_image = empty( $attributes['imageId'] ) ? '' : wp_get_attachment
     false,
     [
         'class'    => 'wp-block-couturier-image-card__image',
-        'alt'      => '',
         'sizes'    => '(min-width: 992px) 362px, (min-width: 768px) 50vw, 100vw',
         'loading'  => 'lazy',
         'decoding' => 'async',
@@ -58,11 +59,15 @@ $couturier_card_background = $couturier_card_image
     : '';
 
 // ─── Pictogramme ──────────────────────────────────────────────────────────────
-$couturier_card_icon = empty( $attributes['iconId'] ) ? false : wp_get_attachment_url( (int) $attributes['iconId'] );
+// Peint par un masque CSS (pas d'`<img>` lisible) : l'élément peint porte l'`alt` de
+// la médiathèque (`role="img"`), ou est masqué s'il est vide (décoratif).
+$couturier_card_icon     = empty( $attributes['iconId'] ) ? false : wp_get_attachment_url( (int) $attributes['iconId'] );
+$couturier_card_icon_alt = $couturier_card_icon ? trim( (string) get_post_meta( (int) $attributes['iconId'], '_wp_attachment_image_alt', true ) ) : '';
 
 $couturier_card_badge = $couturier_card_icon
     ? sprintf(
-        '<span class="wp-block-couturier-image-card__badge" aria-hidden="true"><span class="wp-block-couturier-image-card__icon" style="%s"></span></span>',
+        '<span class="wp-block-couturier-image-card__badge"><span class="wp-block-couturier-image-card__icon" %s style="%s"></span></span>',
+        '' === $couturier_card_icon_alt ? 'aria-hidden="true"' : 'role="img" aria-label="' . esc_attr( $couturier_card_icon_alt ) . '"',
         esc_attr( '--icon: url("' . esc_url( $couturier_card_icon ) . '")' )
     )
     : '';

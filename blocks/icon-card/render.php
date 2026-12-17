@@ -42,8 +42,14 @@ $couturier_card_extra = $couturier_card_bg ? [ 'class' => $couturier_card_bg ] :
 $couturier_card_icon_id = empty( $attributes['iconId'] ) ? 0 : (int) $attributes['iconId'];
 $couturier_card_badge   = '';
 
+// Pictogramme SVG peint par un masque CSS (pas d'`<img>` lisible) : l'élément peint
+// porte l'`alt` de la médiathèque (`role="img"`), ou est masqué s'il est vide.
+$couturier_card_alt      = $couturier_card_icon_id ? trim( (string) get_post_meta( $couturier_card_icon_id, '_wp_attachment_image_alt', true ) ) : '';
+$couturier_card_alt_attr = '' === $couturier_card_alt ? 'aria-hidden="true"' : 'role="img" aria-label="' . esc_attr( $couturier_card_alt ) . '"';
+
 if ( 'offset' === ( $attributes['iconStyle'] ?? 'badge' ) ) {
-    // Visuel décalé : `<img>` aux couleurs d'origine (srcset fourni par WordPress), décoratif.
+    // Visuel décalé : `<img>` aux couleurs d'origine (srcset fourni par WordPress),
+    // `alt` repris de la médiathèque, vide à défaut (image décorative).
     $couturier_card_extra['class'] = trim( ( $couturier_card_extra['class'] ?? '' ) . ' has-offset-visual' );
 
     $couturier_card_image = $couturier_card_icon_id
@@ -53,7 +59,6 @@ if ( 'offset' === ( $attributes['iconStyle'] ?? 'badge' ) ) {
             false,
             [
                 'class'   => 'wp-block-couturier-icon-card__image',
-                'alt'     => '',
                 'loading' => 'lazy',
                 'sizes'   => '260px',
             ]
@@ -61,10 +66,12 @@ if ( 'offset' === ( $attributes['iconStyle'] ?? 'badge' ) ) {
         : '';
 
     // SVG : peint en bleu pétrole (pétrole/500) par un masque
-    // posé sur une enveloppe ; l'`<img>`, invisible, lui donne ses dimensions.
+    // posé sur une enveloppe ; l'`<img>`, invisible (donc jamais lue), lui donne ses
+    // dimensions. L'enveloppe porte l'`alt` (cf. `$couturier_card_alt_attr`).
     if ( $couturier_card_image && 'image/svg+xml' === get_post_mime_type( $couturier_card_icon_id ) ) {
         $couturier_card_image = sprintf(
-            '<span class="wp-block-couturier-icon-card__tint" aria-hidden="true" style="%s">%s</span>',
+            '<span class="wp-block-couturier-icon-card__tint" %s style="%s">%s</span>',
+            $couturier_card_alt_attr,
             esc_attr( '--icon: url("' . esc_url( (string) wp_get_attachment_url( $couturier_card_icon_id ) ) . '")' ),
             $couturier_card_image
         );
@@ -83,7 +90,8 @@ if ( 'offset' === ( $attributes['iconStyle'] ?? 'badge' ) ) {
     && in_array( get_post_mime_type( $couturier_card_icon_id ), [ 'image/svg+xml', 'image/png', 'image/webp' ], true )
 ) {
     // Pastille : SVG en masque peint en `currentColor` ; PNG (converti en WebP à
-    // l'upload) en `<img>`, couleurs d'origine. Décoratif dans les deux cas.
+    // l'upload) en `<img>`, couleurs d'origine. `alt` de la médiathèque dans les deux
+    // cas (vide à défaut : décoratif), porté par le masque pour le SVG.
     $couturier_card_badge = 'image/svg+xml' !== get_post_mime_type( $couturier_card_icon_id )
         ? '<span class="wp-block-couturier-icon-card__badge">' . wp_get_attachment_image(
             $couturier_card_icon_id,
@@ -91,13 +99,13 @@ if ( 'offset' === ( $attributes['iconStyle'] ?? 'badge' ) ) {
             false,
             [
                 'class'   => 'wp-block-couturier-icon-card__picture',
-                'alt'     => '',
                 'loading' => 'lazy',
                 'sizes'   => '24px',
             ]
         ) . '</span>'
         : sprintf(
-        '<span class="wp-block-couturier-icon-card__badge" aria-hidden="true"><span class="wp-block-couturier-icon-card__icon" style="%s"></span></span>',
+        '<span class="wp-block-couturier-icon-card__badge"><span class="wp-block-couturier-icon-card__icon" %s style="%s"></span></span>',
+        $couturier_card_alt_attr,
         esc_attr( '--icon: url("' . esc_url( (string) wp_get_attachment_url( $couturier_card_icon_id ) ) . '")' )
     );
 }

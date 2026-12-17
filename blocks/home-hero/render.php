@@ -40,7 +40,8 @@ $couturier_hero_focal = is_array( $attributes['focalPoint'] ?? null ) ? $attribu
 $couturier_hero_x     = round( min( max( (float) ( $couturier_hero_focal['x'] ?? 0.5 ), 0.0 ), 1.0 ) * 100, 1 );
 $couturier_hero_y     = round( min( max( (float) ( $couturier_hero_focal['y'] ?? 0.5 ), 0.0 ), 1.0 ) * 100, 1 );
 
-// Image décorative (`alt` vide), élément LCP de l'accueil : chargée sans délai, en
+// Image de fond (`alt` de la médiathèque, vide à défaut : image décorative), élément
+// LCP de l'accueil : chargée sans délai, en
 // priorité. `sizes` : en mobile, l'image (paysage) remplit un cadre portrait en
 // hauteur et n'en montre qu'un tiers environ, d'où 330vw.
 $couturier_hero_image = empty( $attributes['imageId'] ) ? '' : wp_get_attachment_image(
@@ -49,7 +50,6 @@ $couturier_hero_image = empty( $attributes['imageId'] ) ? '' : wp_get_attachment
     false,
     [
         'class'         => 'wp-block-couturier-home-hero__image',
-        'alt'           => '',
         'sizes'         => '(min-width: 992px) calc(100vw - 60px), 330vw',
         'loading'       => false,
         'fetchpriority' => 'high',

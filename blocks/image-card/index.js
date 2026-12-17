@@ -2,12 +2,14 @@
  * Carte du bloc « Cartes illustrées » (`couturier/image-card`) : image de fond,
  * pictogramme facultatif, titre et texte.
  *
- * - l'image de fond (`imageId`) passe par `ImageField`, décorative (`alt` vide),
+ * - l'image de fond (`imageId`) passe par `ImageField`, `alt` de la médiathèque
+ *   (vide à défaut : image décorative),
  *   estompée sur l'aplat pêche ; point focal réglé dans la barre latérale
  *   (`focalPoint` → `--focal`, `object-position`) ;
  * - le pictogramme (`iconId`), facultatif, est un SVG (ou PNG) de la médiathèque
- *   utilisé en **masque CSS** dans une bulle blanche : peint en pétrole,
- *   décoratif. Sans pictogramme : pas de bulle ;
+ *   utilisé en **masque CSS** dans une bulle blanche : peint en pétrole, `alt` de
+ *   la médiathèque au front (`role="img"`, vide à défaut : décoratif). Sans
+ *   pictogramme : pas de bulle ;
  * - le titre est un `core/heading` imbriqué, toujours un `<h3>` : seul bloc que
  *   lit le panneau Structure. Verrouillé, sans format ;
  * - le texte est un attribut (`text`), écrit après le titre dans le HTML
@@ -187,7 +189,7 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 						<FocalPointPicker
 							__nextHasNoMarginBottom
 							label={ __( 'Point focal', 'couturier' ) }
-							help={ __( 'Partie de l\'image toujours visible, quel que soit le recadrage. Image décorative : son texte alternatif n\'est pas lu.', 'couturier' ) }
+							help={ __( 'Partie de l\'image toujours visible, quel que soit le recadrage.', 'couturier' ) }
 							url={ imageUrl( media ) }
 							value={ focalPoint ?? DEFAULT_FOCAL_POINT }
 							onChange={ ( value ) => setAttributes( { focalPoint: value } ) }
@@ -198,17 +200,17 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 				</PanelBody>
 				<PanelBody title={ __( 'Pictogramme', 'couturier' ) } initialOpen={ false }>
 					<p>
-						{ __( 'Facultatif. Peint en pétrole quelles que soient ses couleurs d\'origine, dans une bulle blanche. Il est décoratif : son texte alternatif n\'est pas utilisé.', 'couturier' ) }
+						{ __( 'Facultatif. Peint en pétrole quelles que soient ses couleurs d\'origine, dans une bulle blanche. Son texte alternatif est repris de la médiathèque ; laissé vide, il est considéré comme décoratif.', 'couturier' ) }
 					</p>
 				</PanelBody>
 			</InspectorControls>
-			<ImageInfoPanel media={ null } isMissing={ isMissing } />
+			<ImageInfoPanel media={ media } isMissing={ isMissing } />
 			{ media && (
 				<div className="wp-block-couturier-image-card__background" style={ { '--focal': objectPosition( focalPoint ) } }>
 					<ImageField
 						className="wp-block-couturier-image-card__media"
 						imageClassName="wp-block-couturier-image-card__image"
-						media={ { ...media, alt_text: '' } }
+						media={ media }
 						isEditing={ isCardEditing }
 						onSelect={ onSelectImage }
 						onRemove={ () => setAttributes( { imageId: undefined, focalPoint: undefined } ) }

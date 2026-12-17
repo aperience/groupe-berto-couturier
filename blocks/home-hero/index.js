@@ -10,7 +10,8 @@
  * titre en H1, le second en H2 — le garde-fou de `Blocks\RestrictHeadingLevels`
  * ignore les titres de ce bloc (`exempt_parents`).
  *
- * L'image de fond est un attribut (`imageId`), décorative (`alt` vide au front), avec
+ * L'image de fond est un attribut (`imageId`), `alt` de la médiathèque (vide à
+ * défaut : image décorative), avec
  * un point focal réglé dans la barre latérale (`object-position`). `save()`
  * n'enregistre que les blocs imbriqués ; l'enveloppe, l'image et ses calques sont
  * produits par `render.php`, qui n'affiche rien sans H1.
@@ -28,7 +29,7 @@ import { store as coreStore } from '@wordpress/core-data';
 import { useSelect } from '@wordpress/data';
 import { __ } from '@wordpress/i18n';
 
-import ImageField, { imageUrl } from '../_shared/image-field.js';
+import ImageField, { ImageInfoPanel, imageUrl } from '../_shared/image-field.js';
 import {
 	LOCKED,
 	TEXT_BLOCKS,
@@ -127,7 +128,7 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 						<FocalPointPicker
 							__nextHasNoMarginBottom
 							label={ __( 'Point focal', 'couturier' ) }
-							help={ __( 'Partie de l\'image toujours visible, quel que soit le recadrage (mobile, desktop). Image décorative : son texte alternatif n\'est pas lu.', 'couturier' ) }
+							help={ __( 'Partie de l\'image toujours visible, quel que soit le recadrage (mobile, desktop).', 'couturier' ) }
 							url={ imageUrl( media ) }
 							value={ focalPoint ?? DEFAULT_FOCAL_POINT }
 							onChange={ ( value ) => setAttributes( { focalPoint: value } ) }
@@ -137,13 +138,14 @@ function Edit( { attributes, setAttributes, clientId, isSelected } ) {
 					) }
 				</PanelBody>
 			</InspectorControls>
+			<ImageInfoPanel media={ media } isMissing={ false } />
 			<section { ...useBlockProps() }>
 				<div className="wp-block-couturier-home-hero__background" style={ { '--focal': objectPosition( focalPoint ) } }>
 					{ media && (
 						<ImageField
 							className="wp-block-couturier-home-hero__media"
 							imageClassName="wp-block-couturier-home-hero__image"
-							media={ { ...media, alt_text: '' } }
+							media={ media }
 							isEditing={ isEditing }
 							onSelect={ onSelectImage }
 							onRemove={ () => setAttributes( { imageId: undefined, focalPoint: undefined } ) }

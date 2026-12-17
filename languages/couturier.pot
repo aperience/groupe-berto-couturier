@@ -8,7 +8,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-07T12:11:58+00:00\n"
+"POT-Creation-Date: 2026-12-17T16:57:48+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: couturier\n"
@@ -44,8 +44,8 @@ msgid "Lire la suite"
 msgstr ""
 
 #: blocks/home-hero-card/render.php:90
-#: blocks/image-text-icon/render.php:57
-#: blocks/logo-strip-item/render.php:65
+#: blocks/image-text-icon/render.php:63
+#: blocks/logo-strip-item/render.php:64
 #: blocks/page-hero-media/render.php:92
 #: blocks/page-hero/render.php:136
 #: blocks/reassurance-item/render.php:66
@@ -676,9 +676,9 @@ msgstr ""
 #: blocks/compact-cta/index.js:62
 #: blocks/cta/index.js:85
 #: blocks/home-hero-card/index.js:250
-#: blocks/home-hero/index.js:57
-#: blocks/icon-card/index.js:275
-#: blocks/image-card/index.js:234
+#: blocks/home-hero/index.js:58
+#: blocks/icon-card/index.js:279
+#: blocks/image-card/index.js:236
 #: blocks/step/index.js:80
 msgid "Texte"
 msgstr ""
@@ -1014,7 +1014,7 @@ msgstr ""
 #: src/Features/Navigation/HeaderSettings.php:268
 #: src/Features/Navigation/MegaMenuFields.php:107
 #: blocks/formula-card/index.js:174
-#: blocks/image-text-icon/index.js:148
+#: blocks/image-text-icon/index.js:149
 #: blocks/page-hero-facts/index.js:73
 #: blocks/training-overview-facts/index.js:86
 msgid "Libellé"
@@ -1099,7 +1099,7 @@ msgstr ""
 
 #: src/Features/Footer/FooterSettings.php:716
 #: src/Features/Footer/FooterSettings.php:789
-#: blocks/reassurance-item/index.js:227
+#: blocks/reassurance-item/index.js:228
 #: blocks/_shared/image-field.js:107
 msgid "Supprimer"
 msgstr ""
@@ -1113,7 +1113,7 @@ msgid "Aucune image"
 msgstr ""
 
 #: src/Features/Footer/FooterSettings.php:765
-#: blocks/reassurance-item/index.js:223
+#: blocks/reassurance-item/index.js:224
 msgid "Choisir"
 msgstr ""
 
@@ -1681,8 +1681,8 @@ msgstr ""
 
 #: blocks/formula-card/index.js:217
 #: blocks/home-hero-card/index.js:267
-#: blocks/icon-card/index.js:282
-#: blocks/image-card/index.js:241
+#: blocks/icon-card/index.js:286
+#: blocks/image-card/index.js:243
 #: blocks/photo-card/index.js:212
 msgid "Titre obligatoire : sans lui, cette carte n'est pas affichée sur le site."
 msgstr ""
@@ -1794,8 +1794,8 @@ msgid "Sur-titre"
 msgstr ""
 
 #: blocks/home-hero-card/index.js:249
-#: blocks/icon-card/index.js:274
-#: blocks/image-card/index.js:233
+#: blocks/icon-card/index.js:278
+#: blocks/image-card/index.js:235
 #: blocks/photo-card/index.js:204
 msgid "Texte de la carte"
 msgstr ""
@@ -1817,28 +1817,28 @@ msgstr ""
 msgid "Pas de contact : choisissez-en un dans la barre latérale (panneau « Contact », affiché en desktop)."
 msgstr ""
 
-#: blocks/home-hero/index.js:55
+#: blocks/home-hero/index.js:56
 #: blocks/page-hero/index.js:85
 msgid "Titre principal de la page (H1)"
 msgstr ""
 
-#: blocks/home-hero/index.js:56
+#: blocks/home-hero/index.js:57
 msgid "Accroche"
 msgstr ""
 
-#: blocks/home-hero/index.js:120
-#: blocks/home-hero/index.js:160
-#: blocks/image-card/index.js:185
+#: blocks/home-hero/index.js:121
+#: blocks/home-hero/index.js:162
+#: blocks/image-card/index.js:187
 msgid "Image de fond"
 msgstr ""
 
-#: blocks/home-hero/index.js:123
+#: blocks/home-hero/index.js:124
 #: blocks/_shared/image-field.js:137
 msgid "L'image choisie n'existe plus dans la médiathèque."
 msgstr ""
 
-#: blocks/home-hero/index.js:129
-#: blocks/image-card/index.js:189
+#: blocks/home-hero/index.js:130
+#: blocks/image-card/index.js:191
 #: blocks/page-hero-media/index.js:153
 #: blocks/page-hero-media/index.js:156
 #: blocks/photo-card/index.js:138
@@ -1846,70 +1846,70 @@ msgstr ""
 msgid "Point focal"
 msgstr ""
 
-#: blocks/home-hero/index.js:130
-msgid "Partie de l'image toujours visible, quel que soit le recadrage (mobile, desktop). Image décorative : son texte alternatif n'est pas lu."
+#: blocks/home-hero/index.js:131
+msgid "Partie de l'image toujours visible, quel que soit le recadrage (mobile, desktop)."
 msgstr ""
 
-#: blocks/home-hero/index.js:136
+#: blocks/home-hero/index.js:137
 msgid "Choisissez l'image dans le bloc."
 msgstr ""
 
-#: blocks/home-hero/index.js:166
+#: blocks/home-hero/index.js:168
 #: blocks/page-hero/index.js:306
 msgid "Le titre principal (H1) est obligatoire : sans lui, ce bloc n'est pas affiché sur le site."
 msgstr ""
 
-#: blocks/icon-card/index.js:190
-#: blocks/icon-card/index.js:196
-#: blocks/image-card/index.js:147
-#: blocks/image-card/index.js:152
-#: blocks/reassurance-item/index.js:190
+#: blocks/icon-card/index.js:193
+#: blocks/icon-card/index.js:199
+#: blocks/image-card/index.js:149
+#: blocks/image-card/index.js:154
+#: blocks/reassurance-item/index.js:191
 msgid "Remplacer le pictogramme"
 msgstr ""
 
-#: blocks/icon-card/index.js:202
-#: blocks/image-card/index.js:158
+#: blocks/icon-card/index.js:205
+#: blocks/image-card/index.js:160
 msgid "Supprimer le pictogramme"
 msgstr ""
 
-#: blocks/icon-card/index.js:219
-#: blocks/reassurance-item/index.js:205
+#: blocks/icon-card/index.js:222
+#: blocks/reassurance-item/index.js:206
 msgid "Choisir un pictogramme (SVG de préférence)"
 msgstr ""
 
-#: blocks/icon-card/index.js:231
-#: blocks/image-card/index.js:199
-#: blocks/image-text-icon/index.js:96
+#: blocks/icon-card/index.js:234
+#: blocks/image-card/index.js:201
+#: blocks/image-text-icon/index.js:97
 #: blocks/page-hero-tag/index.js:139
-#: blocks/reassurance-item/index.js:216
+#: blocks/reassurance-item/index.js:217
 msgid "Pictogramme"
 msgstr ""
 
-#: blocks/icon-card/index.js:236
+#: blocks/icon-card/index.js:239
 msgid "Présentation"
 msgstr ""
 
-#: blocks/icon-card/index.js:240
+#: blocks/icon-card/index.js:243
 msgid "Pastille"
 msgstr ""
 
-#: blocks/icon-card/index.js:241
+#: blocks/icon-card/index.js:244
 msgid "Visuel décalé"
 msgstr ""
 
-#: blocks/icon-card/index.js:245
-msgid "Image JPG ou PNG affichée dans ses couleurs, ou SVG peint en bleu pétrole, jusqu'à 80 px de haut, décalée sur un disque. Elle est décorative : son texte alternatif n'est pas utilisé."
+#: blocks/icon-card/index.js:248
+msgid "Image JPG ou PNG affichée dans ses couleurs, ou SVG peint en bleu pétrole, jusqu'à 80 px de haut, décalée sur un disque. Son texte alternatif est repris de la médiathèque ; laissé vide, elle est considérée comme décorative."
 msgstr ""
 
-#: blocks/icon-card/index.js:246
-msgid "Un pictogramme SVG est peint en pétrole quelles que soient ses couleurs d'origine ; une image PNG garde les siennes. Il est décoratif : son texte alternatif n'est pas utilisé."
+#: blocks/icon-card/index.js:249
+msgid "Un pictogramme SVG est peint en pétrole quelles que soient ses couleurs d'origine ; une image PNG garde les siennes. Son texte alternatif est repris de la médiathèque ; laissé vide, il est considéré comme décoratif."
 msgstr ""
 
-#: blocks/icon-card/index.js:252
+#: blocks/icon-card/index.js:255
 msgid "Hauteur du visuel (px)"
 msgstr ""
 
-#: blocks/icon-card/index.js:264
+#: blocks/icon-card/index.js:267
 msgid "Cette image ne peut pas être affichée en pastille : choisissez « Visuel décalé » ou un pictogramme SVG / PNG à fond transparent."
 msgstr ""
 
@@ -1940,49 +1940,50 @@ msgstr ""
 msgid "Trois cartes par ligne sur grand écran."
 msgstr ""
 
-#: blocks/image-card/index.js:174
+#: blocks/image-card/index.js:176
 msgid "Choisir un pictogramme (facultatif, SVG de préférence)"
 msgstr ""
 
-#: blocks/image-card/index.js:190
-msgid "Partie de l'image toujours visible, quel que soit le recadrage. Image décorative : son texte alternatif n'est pas lu."
+#: blocks/image-card/index.js:192
+#: blocks/page-hero-media/index.js:157
+msgid "Partie de l'image toujours visible, quel que soit le recadrage."
 msgstr ""
 
-#: blocks/image-card/index.js:196
+#: blocks/image-card/index.js:198
 msgid "Choisissez l'image dans la carte (bouton en haut à droite)."
 msgstr ""
 
-#: blocks/image-card/index.js:201
-msgid "Facultatif. Peint en pétrole quelles que soient ses couleurs d'origine, dans une bulle blanche. Il est décoratif : son texte alternatif n'est pas utilisé."
+#: blocks/image-card/index.js:203
+msgid "Facultatif. Peint en pétrole quelles que soient ses couleurs d'origine, dans une bulle blanche. Son texte alternatif est repris de la médiathèque ; laissé vide, il est considéré comme décoratif."
 msgstr ""
 
-#: blocks/image-card/index.js:225
+#: blocks/image-card/index.js:227
 msgid "Choisir l'image de fond"
 msgstr ""
 
-#: blocks/image-text-icon/index.js:98
-msgid "Le pictogramme est décoratif : son texte alternatif dans la médiathèque n'est pas utilisé, c'est le libellé qui est lu par les lecteurs d'écran."
+#: blocks/image-text-icon/index.js:99
+msgid "Le texte alternatif du pictogramme est repris de la médiathèque et lu avant le libellé : laissez-le vide (pictogramme décoratif) s'il répète le libellé."
 msgstr ""
 
-#: blocks/image-text-icon/index.js:107
-#: blocks/logo-strip-item/index.js:80
+#: blocks/image-text-icon/index.js:108
+#: blocks/logo-strip-item/index.js:81
 msgid "Modifier le lien"
 msgstr ""
 
-#: blocks/image-text-icon/index.js:107
-#: blocks/logo-strip-item/index.js:80
+#: blocks/image-text-icon/index.js:108
+#: blocks/logo-strip-item/index.js:81
 msgid "Ajouter un lien"
 msgstr ""
 
-#: blocks/image-text-icon/index.js:129
+#: blocks/image-text-icon/index.js:130
 msgid "Remplacer l'icône"
 msgstr ""
 
-#: blocks/image-text-icon/index.js:140
+#: blocks/image-text-icon/index.js:141
 msgid "Choisir une icône (SVG de préférence)"
 msgstr ""
 
-#: blocks/image-text-icon/index.js:147
+#: blocks/image-text-icon/index.js:148
 msgid "Libellé de l'icône"
 msgstr ""
 
@@ -2061,15 +2062,15 @@ msgstr ""
 msgid "Au moins une étape avec titre et texte est obligatoire : sans elle, ce bloc n'est pas affiché sur le site."
 msgstr ""
 
-#: blocks/logo-strip-item/index.js:119
+#: blocks/logo-strip-item/index.js:120
 msgid "Choisir un logo"
 msgstr ""
 
-#: blocks/logo-strip-item/index.js:127
+#: blocks/logo-strip-item/index.js:128
 msgid "Légende du logo"
 msgstr ""
 
-#: blocks/logo-strip-item/index.js:128
+#: blocks/logo-strip-item/index.js:129
 msgid "Légende"
 msgstr ""
 
@@ -2122,10 +2123,6 @@ msgstr ""
 
 #: blocks/page-hero-facts/index.js:128
 msgid "Ajouter un chiffre clé"
-msgstr ""
-
-#: blocks/page-hero-media/index.js:157
-msgid "Partie de l'image toujours visible, quel que soit le recadrage."
 msgstr ""
 
 #: blocks/page-hero-media/index.js:164
@@ -2408,40 +2405,40 @@ msgstr ""
 msgid "Nom du point de ramassage"
 msgstr ""
 
-#: blocks/reassurance-item/index.js:112
+#: blocks/reassurance-item/index.js:113
 msgid "Modifier le lien de l'atout"
 msgstr ""
 
-#: blocks/reassurance-item/index.js:112
+#: blocks/reassurance-item/index.js:113
 msgid "Ajouter un lien à l'atout"
 msgstr ""
 
-#: blocks/reassurance-item/index.js:218
-msgid "Le pictogramme est peint en pétrole foncé quelles que soient ses couleurs d'origine. Il est décoratif : son texte alternatif n'est pas utilisé. La couleur de la pastille alterne d'un atout à l'autre."
+#: blocks/reassurance-item/index.js:219
+msgid "Le pictogramme est peint en pétrole foncé quelles que soient ses couleurs d'origine. Son texte alternatif est repris de la médiathèque ; laissé vide, il est considéré comme décoratif. La couleur de la pastille alterne d'un atout à l'autre."
 msgstr ""
 
-#: blocks/reassurance-item/index.js:223
+#: blocks/reassurance-item/index.js:224
 #: blocks/_shared/image-field.js:101
 msgid "Remplacer"
 msgstr ""
 
-#: blocks/reassurance-item/index.js:233
+#: blocks/reassurance-item/index.js:234
 msgid "Lien"
 msgstr ""
 
-#: blocks/reassurance-item/index.js:235
+#: blocks/reassurance-item/index.js:236
 msgid "Facultatif : tout l'atout mène alors à cette page. Sans lien, il n'est pas cliquable."
 msgstr ""
 
-#: blocks/reassurance-item/index.js:247
+#: blocks/reassurance-item/index.js:248
 msgid "Texte de l'atout"
 msgstr ""
 
-#: blocks/reassurance-item/index.js:248
+#: blocks/reassurance-item/index.js:249
 msgid "Court texte"
 msgstr ""
 
-#: blocks/reassurance-item/index.js:256
+#: blocks/reassurance-item/index.js:257
 msgid "Titre obligatoire : sans lui, cet atout n'est pas affiché sur le site."
 msgstr ""
 
